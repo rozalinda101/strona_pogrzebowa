@@ -749,6 +749,19 @@
             return div.innerHTML;
         }
 
+        function formatEntryDate(item, lang) {
+            if (item && item.createdAt) {
+                const locale = lang === 'en' ? 'en-US' : 'pl-PL';
+                return new Date(item.createdAt).toLocaleDateString(locale, {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            return item && item.date ? item.date : '';
+        }
+
+        
         // Renderowanie sekcji Opinie wraz z odpowiedziami
         function renderReviews() {
             const list = document.getElementById('reviews-list');
@@ -766,7 +779,7 @@
                             <div class="bg-travertine/20 p-4 rounded-sm">
                                 <div class="flex items-center justify-between gap-2 mb-1.5">
                                     <span class="text-[11px] uppercase tracking-widestCustom text-brass font-medium">${escapeHTML(rep.author)}</span>
-                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(rep.date)}</span>
+                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(formatEntryDate(rep, currentLang))}</span>
                                 </div>
                                 <p class="text-sm font-light text-charcoal leading-relaxed">${escapeHTML(rep.text)}</p>
                             </div>
@@ -790,7 +803,7 @@
                                 ${rev.context ? `<p class="text-xs font-light text-graphite mt-0.5">${escapeHTML(rev.context)}</p>` : ''}
                             </div>
                             <div class="flex items-center gap-4 shrink-0">
-                                <span class="text-[11px] font-light text-graphite/60">${escapeHTML(rev.date)}</span>
+                                <span class="text-[11px] font-light text-graphite/60">${escapeHTML(formatEntryDate(rev, currentLang))}</span>
                                 <button type="button" onclick="toggleReplyForm('${revKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
                                     ${t.rev_reply_btn}
                                 </button>
@@ -1104,11 +1117,11 @@
                 rev_reply_author_ph: "Your signature (e.g., requiem.aeternam Office or John K.)",
                 rev_reply_text_ph: "Your reply...",
                 rev_reply_submit: "Post Reply",
-                nav_scope: "Scope of Care",
-                nav_publications: "Publications",
-                nav_reviews: "Reviews",
+                nav_scope: "Care",
+                nav_publications: "Journal",
+                nav_reviews: "Testimonials",
                 nav_faq: "FAQ",
-                nav_contact: "Confidential Contact",
+                nav_contact: "Contact",
                 hero_eyebrow: "Bespoke Funeral Representation • Warsaw | Nationwide & Europe",
                 hero_title: "We assume the entire burden of organization, allowing your family to grieve in peace.",
                 hero_subtitle: "We do not offer catalog packages or standardized templates. As your trusted representative, we assign a single dedicated guardian available 24/7 — ensuring absolute discretion, quiet perfection, and complete peace of mind.",
