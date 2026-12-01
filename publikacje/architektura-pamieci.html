@@ -293,15 +293,16 @@
         </div>
     </footer>
 
-    <!-- SKRYPT KOMENTARZY (Firestore + localStorage fallback) -->
+    <!-- SKRYPT KOMENTARZY I ODPOWIEDZI (Firestore + localStorage fallback) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { initializeFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, collection, addDoc, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Unikalny identyfikator tego artykułu (zmień go, jeśli skopiujesz plik dla kolejnego artykułu)
+        // Unikalny identyfikator tego artykułu
         const articleId = 'architektura-pamieci';
         const storageKey = `ra_comments_${articleId}`;
+        const collectionName = `comments_${articleId}`;
 
         let commentsState = [];
         let useFirestore = false;
@@ -328,22 +329,106 @@
                 return;
             }
 
-            list.innerHTML = commentsState.map(com => `
+            list.innerHTML = commentsState.map((com, index) => {
+                const comKey = com.id || `local-${index}`;
+                const replies = Array.isArray(com.replies) ? com.replies : [];
+
+                const repliesHTML = replies.length > 0 ? `
+                    <div class="mt-5 pt-4 border-t border-travertine/70 space-y-3 pl-4 border-l-2 border-brass/50">
+                        ${replies.map(rep => `
+                            <div class="bg-travertine/20 p-4 rounded-sm">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-[11px] uppercase tracking-widestCustom text-brass font-medium">${escapeHTML(rep.author)}</span>
+                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(rep.date)}</span>
+                                </div>
+                                <p class="text-sm font-light text-charcoal leading-relaxed whitespace-pre-line">${escapeHTML(rep.text)}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
                 <div class="bg-alabaster border border-travertine p-6 sm:p-8 rounded-sm transition-colors duration-500 hover:border-brass/50">
                     <div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-travertine/70">
                         <span class="text-xs uppercase tracking-widestCustom text-charcoal font-medium">
                             ${escapeHTML(com.author)}
                         </span>
-                        <span class="text-[11px] font-light text-graphite/60">
-                            ${escapeHTML(com.date)}
-                        </span>
+                        <div class="flex items-center gap-4 shrink-0">
+                            <span class="text-[11px] font-light text-graphite/60">
+                                ${escapeHTML(com.date)}
+                            </span>
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
+                                Odpowiedz
+                            </button>
+                        </div>
                     </div>
                     <p class="text-sm sm:text-base font-light leading-relaxed text-graphite whitespace-pre-line">
                         ${escapeHTML(com.text)}
                     </p>
+
+                    ${repliesHTML}
+
+                    <!-- Rozwijany formularz odpowiedzi pod komentarzem -->
+                    <form id="comment-reply-form-${comKey}" onsubmit="submitCommentReply(event, '${comKey}', ${index})" class="hidden mt-5 pt-4 border-t border-travertine space-y-3">
+                        <input type="text" name="replyAuthor" required placeholder="Twój podpis (np. Kancelaria requiem.aeternam lub Anna M.)" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                        <textarea name="replyText" rows="2" required placeholder="Treść odpowiedzi..." class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                        <div class="flex justify-end gap-3">
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-graphite hover:text-charcoal px-3 py-1.5 cursor-pointer">
+                                Anuluj
+                            </button>
+                            <button type="submit" class="bg-charcoal text-alabaster text-[11px] uppercase tracking-widestCustom px-5 py-2 rounded-sm hover:bg-brass transition-colors cursor-pointer">
+                                Wyślij odpowiedź
+                            </button>
+                        </div>
+                    </form>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
+
+        window.toggleCommentReplyForm = function(comKey) {
+            const form = document.getElementById(`comment-reply-form-${comKey}`);
+            if (form) form.classList.toggle('hidden');
+        };
+
+        window.submitCommentReply = async function(e, comKey, index) {
+            e.preventDefault();
+            const form = e.target;
+            const author = form.replyAuthor.value.trim();
+            const text = form.replyText.value.trim();
+            if (!author || !text) return;
+
+            const newReply = {
+                author,
+                text,
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            const targetComment = commentsState[index];
+            const updatedReplies = [...(Array.isArray(targetComment.replies) ? targetComment.replies : []), newReply];
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser && targetComment.id) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionName, targetComment.id);
+                    await updateDoc(docRef, { replies: updatedReplies });
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu odpowiedzi w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                commentsState[index].replies = updatedReplies;
+                const savedComments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                if (savedComments[index]) {
+                    savedComments[index].replies = updatedReplies;
+                    localStorage.setItem(storageKey, JSON.stringify(savedComments));
+                }
+                renderComments();
+            }
+        };
 
         function loadFromLocalStorage() {
             try {
@@ -380,7 +465,7 @@
 
                 if (currentUser) {
                     useFirestore = true;
-                    const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', `comments_${articleId}`);
+                    const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', collectionName);
                     onSnapshot(commentsRef, (snapshot) => {
                         const cloudComments = [];
                         snapshot.forEach(doc => cloudComments.push({ id: doc.id, ...doc.data() }));
@@ -410,6 +495,7 @@
             const newComment = {
                 author,
                 text,
+                replies: [],
                 date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
                 createdAt: Date.now()
             };
@@ -417,7 +503,7 @@
             let savedInCloud = false;
             if (useFirestore && db && currentUser) {
                 try {
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', `comments_${articleId}`), newComment);
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', collectionName), newComment);
                     savedInCloud = true;
                 } catch (err) {
                     console.error("Błąd zapisu komentarza w Firestore:", err);
