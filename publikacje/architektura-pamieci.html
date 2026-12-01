@@ -83,7 +83,7 @@
             </a>
 
             <!-- Linki nawigacyjne (Desktop) -->
-            <nav class="hidden xl:flex items-center space-x-8 text-xs uppercase tracking-widestCustom text-graphite">
+            <nav class="hidden xl:flex items-center space-x-7 whitespace-nowrap text-xs uppercase tracking-widestCustom text-graphite">
                 <a href="../index.html#filozofia" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_philosophy">Pełnomocnictwo</a>
                 <a href="../index.html#zakres" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_scope">Zakres opieki</a>
                 <a href="../index.html#publikacje" class="nav-link text-charcoal transition-colors" data-i18n="nav_publications">Publikacje</a>
@@ -290,7 +290,7 @@
                 </span>
             </div>
             <div class="text-xs font-light text-alabaster/60 text-center sm:text-right">
-                <p data-i18n="footer_copy">&copy; 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).</p>
+                <p data-i18n="footer_copy">&copy; 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana).</p>
                 <p class="mt-1" data-i18n="footer_nda">Polityka prywatności i poufności (NDA)</p>
             </div>
         </div>
@@ -344,17 +344,17 @@
                 com_reply_submit: "Wyślij odpowiedź",
                 btn_cancel: "Anuluj",
                 footer_tagline: "Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja",
-                footer_copy: "© 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).",
+                footer_copy: "© 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana).",
                 footer_nda: "Polityka prywatności i poufności (NDA)"
             },
             en: {
                 disclaimer_text: "Student academic project created for Applied Social Psychology coursework. The brand requiem.aeternam is an educational concept.",
                 nav_philosophy: "Representation",
-                nav_scope: "Scope of Care",
-                nav_publications: "Publications",
-                nav_reviews: "Reviews",
+                nav_scope: "Care",
+                nav_publications: "Journal",
+                nav_reviews: "Testimonials",
                 nav_faq: "FAQ",
-                nav_contact: "Confidential Contact",
+                nav_contact: "Contact",
                 art_tag: "About Us",
                 art_title: "About Us – Requiem Aeternam",
                 art_lead: "Requiem Aeternam was born from a deeply personal experience. When we ourselves faced the loss of a loved one, we collided with a reality for which no one is ever prepared.",
@@ -392,7 +392,7 @@
                 com_reply_submit: "Post Reply",
                 btn_cancel: "Cancel",
                 footer_tagline: "Bespoke Funeral Representation • Peace, Discretion, Perfection",
-                footer_copy: "© 2026 requiem.aeternam — Student academic project (Applied Social Psychology / Design Thinking).",
+                footer_copy: "© 2026 requiem.aeternam — Student academic project (Applied Social Psychology).",
                 footer_nda: "Privacy & Confidentiality Policy (NDA)"
             }
         };
@@ -493,7 +493,7 @@
                             <div class="bg-travertine/20 p-4 rounded-sm">
                                 <div class="flex items-center justify-between gap-2 mb-1.5">
                                     <span class="text-[11px] uppercase tracking-widestCustom text-brass font-medium">${escapeHTML(rep.author)}</span>
-                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(rep.date)}</span>
+                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(formatEntryDate(rep, currentLang))}</span>
                                 </div>
                                 <p class="text-sm font-light text-charcoal leading-relaxed whitespace-pre-line">${escapeHTML(rep.text)}</p>
                             </div>
@@ -509,7 +509,7 @@
                         </span>
                         <div class="flex items-center gap-4 shrink-0">
                             <span class="text-[11px] font-light text-graphite/60">
-                                ${escapeHTML(com.date)}
+                                ${escapeHTML(formatEntryDate(com, currentLang))}
                             </span>
                             <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
                                 ${t.com_reply_btn}
@@ -641,6 +641,18 @@
             loadFromLocalStorage();
         }
 
+        function formatEntryDate(item, lang) {
+            if (item && item.createdAt) {
+                const locale = lang === 'en' ? 'en-US' : 'pl-PL';
+                return new Date(item.createdAt).toLocaleDateString(locale, {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            return item && item.date ? item.date : '';
+        }
+        
         document.getElementById('comment-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const author = document.getElementById('comment-author').value.trim();
