@@ -1,30 +1,727 @@
-<!-- PUBLIKACJA 3 -->
-                <a href="publikacje/cisza-ktora-chroni-pamiec.html"
-                   class="group block cursor-pointer">
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisza, która chroni pamięć | requiem.aeternam</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond oraz Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
-                    <div class="overflow-hidden aspect-[4/3] bg-travertine mb-6">
-                        <img
-                            src="aniol.png"
-                            alt="Cisza, która chroni pamięć – O dyskrecji i zaufaniu"
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        >
+    <!-- Konfiguracja Tailwind spójna ze stroną główną -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F7F5F0',
+                        travertine: '#EAE5DC',
+                        charcoal: '#232220',
+                        graphite: '#4A4843',
+                        brass: '#9E896A',
+                        brassLight: '#B8A588',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widestCustom: '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #232220;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #9E896A;
+            transition: width 0.35s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="selection:bg-brass/20 selection:text-charcoal overflow-x-hidden">
+
+    <!-- 0. SUBTELNY PASEK INFORMACYJNY -->
+    <div class="bg-charcoal text-alabaster/90 text-[11px] sm:text-xs tracking-wide py-2.5 px-4 text-center border-b border-brass/30 relative z-50">
+        <p data-i18n="disclaimer_text">
+            Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej / Design Thinking. Marka requiem.aeternam jest konceptem edukacyjnym.
+        </p>
+    </div>
+
+    <!-- 1. MINIMALISTYCZNA NAWIGACJA -->
+    <header id="navbar" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 bg-alabaster/95 backdrop-blur-md border-b border-travertine">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 h-20 sm:h-24 flex items-center justify-between">
+            
+            <!-- Logo marki -->
+            <a href="../index.html" class="flex items-center hover:opacity-80 transition-opacity shrink-0">
+                <img src="../logo.png" alt="requiem.aeternam" class="h-16 sm:h-20 w-auto object-contain">
+            </a>
+
+            <!-- Linki nawigacyjne (Desktop) -->
+            <nav class="hidden xl:flex items-center space-x-7 whitespace-nowrap text-xs uppercase tracking-widestCustom text-graphite">
+                <a href="../index.html#filozofia" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="nav-link text-charcoal transition-colors" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_contact">Poufny kontakt</a>
+            </nav>
+
+            <!-- Przełącznik języka PL / EN oraz przycisk menu mobilnego -->
+            <div class="flex items-center space-x-5 shrink-0">
+                <div class="flex items-center text-xs tracking-widestCustom border border-travertine rounded-full px-3 py-1.5 bg-alabaster">
+                    <button id="btn-pl" onclick="setLanguage('pl')" class="font-medium text-charcoal transition-colors px-1.5 cursor-pointer">PL</button>
+                    <span class="text-brass/50">|</span>
+                    <button id="btn-en" onclick="setLanguage('en')" class="font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer">EN</button>
+                </div>
+
+                <!-- Przycisk menu mobilnego -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="xl:hidden p-2 text-charcoal focus:outline-none">
+                    <svg class="w-6 h-6 stroke-[1.25]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Rozwijane menu mobilne -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-alabaster border-b border-travertine px-6 py-8">
+            <nav class="flex flex-col space-y-5 text-xs uppercase tracking-widestCustom text-graphite text-center">
+                <a href="../index.html#filozofia" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="mobile-link py-2 text-brass font-medium" data-i18n="nav_contact">Poufny kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. ROZCIĄGNIĘTE ZDJĘCIE OKŁADKOWE U GÓRY -->
+    <div class="w-full h-[45vh] sm:h-[60vh] lg:h-[68vh] overflow-hidden bg-travertine border-b border-travertine">
+        <img 
+            src="../aniol.png" 
+            alt="Cisza, która chroni pamięć – O dyskrecji i zaufaniu"
+            class="w-full h-full object-cover object-center"
+        >
+    </div>
+
+    <!-- 3. TREŚĆ PUBLIKACJI -->
+    <article class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 border-b border-travertine">
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- Metadane nad nagłówkiem -->
+            <div class="flex items-center gap-4 text-xs uppercase tracking-widestCustom text-brass mb-6">
+                <span data-i18n="art_tag">Dyskrecja i Poufność</span>
+                <span class="text-travertine">•</span>
+                <span class="text-graphite/70">@requiem.aeternam</span>
+            </div>
+
+            <!-- Główny tytuł artykułu -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.2rem] font-normal leading-[1.18] text-charcoal mb-8" data-i18n="art_title">
+                Cisza, która chroni pamięć. O dyskrecji i zaufaniu w chwilach pożegnania
+            </h1>
+
+            <!-- Dekoracyjna linia -->
+            <div class="w-16 h-[1px] bg-brass mb-10"></div>
+
+            <!-- Wstęp / Lead -->
+            <p class="font-serif italic text-xl sm:text-2xl text-charcoal/90 leading-relaxed mb-12" data-i18n="art_lead">
+                Są momenty, które należą wyłącznie do najbliższych. Żałoba to przestrzeń głęboko intymna, wymagająca spokoju, poczucia bezpieczeństwa oraz pewności, że prywatność rodziny pozostanie nienaruszona. W świecie, w którym niemal każde wydarzenie bywa dokumentowane i udostępniane publicznie, my wybieramy inną drogę – drogę bezwzględnego szacunku dla ciszy.
+            </p>
+
+            <!-- Właściwa treść artykułu -->
+            <div class="space-y-8 text-base sm:text-lg font-light leading-relaxed text-graphite">
+                
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-2" data-i18n="art_h2_1">
+                    Dyskrecja jako fundament naszej pracy
+                </h2>
+
+                <p data-i18n="art_p1">
+                    Dyskrecja nie jest dla nas jedynie standardem obsługi, lecz jedną z najważniejszych wartości rdzeniowych, na których zbudowaliśmy naszą markę. Rozumiemy, że powierzając nam organizację uroczystości pogrzebowej, oddają Państwo w nasze ręce nie tylko kwestie logistyczne, ale przede wszystkim zaufanie w jednym z najtrudniejszych momentów życia.
+                </p>
+
+                <p data-i18n="art_p2">
+                    Nasze podejście opiera się na estetyce quiet luxury, w której prawdziwa klasa wyraża się poprzez powściągliwość, takt i działanie na drugim planie. Jesteśmy obecni tam, gdzie jesteśmy potrzebni, czuwając nad perfekcyjnym przebiegiem ceremonii, jednak zawsze pozostajemy w cieniu – z pełnym poszanowaniem intymności przeżywanych przez Państwa emocji.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_2">
+                    Pełna poufność i ochrona prywatności
+                </h2>
+
+                <p data-i18n="art_p3">
+                    Współpracujemy z rodzinami o różnych historiach i różnym stopniu rozpoznawalności. Niezależnie od tego, czy uroczystość ma charakter kameralny, czy dotyczy osoby znanej z życia publicznego, kultury lub biznesu, obowiązują u nas te same, bezkompromisowe zasady ochrony prywatności.
+                </p>
+
+                <p data-i18n="art_p4">
+                    W trosce o Państwa spokój gwarantujemy:
+                </p>
+
+                <ul class="space-y-5 border-l border-brass pl-6 sm:pl-8 py-2 my-6">
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li1_bold">Brak publikacji w mediach społecznościowych</strong>
+                        <span data-i18n="art_li1_text"> – nigdy nie publikujemy na naszych profilach relacji, zdjęć ani informacji z organizowanych przez nas ceremonii. Dotyczy to również pogrzebów osób publicznych – wizerunek oraz historia Zmarłego i jego rodziny nigdy nie stanowią dla nas narzędzia budowania zasięgów.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li2_bold">Niewykorzystywanie nazwisk w celach promocyjnych</strong>
+                        <span data-i18n="art_li2_text"> – nie tworzymy portfolio opartego na nazwiskach naszych klientów, nie chwalimy się znanymi osobistościami, którym towarzyszyliśmy w ostatniej drodze, ani nie wykorzystujemy ich historii w komunikacji marketingowej.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li3_bold">Brak publicznych nekrologów bez wyraźnej woli rodziny</strong>
+                        <span data-i18n="art_li3_text"> – jakiekolwiek informacje o dacie i miejscu ceremonii pojawiają się w przestrzeni publicznej wyłącznie na wyraźne życzenie bliskich i w ściśle ustalonej przez nich formie.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li4_bold">Ścisłą ochronę informacji</strong>
+                        <span data-i18n="art_li4_text"> – wszystkie ustalenia, lista gości, przebieg uroczystości oraz dane osobowe objęte są pełną tajemnicą zawodową, przestrzeganą przez każdego członka naszego zespołu oraz sprawdzonych podwykonawców.</span>
+                    </li>
+                </ul>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_3">
+                    Transparentność, która daje poczucie bezpieczeństwa
+                </h2>
+
+                <p data-i18n="art_p5">
+                    Wierzymy, że prawdziwe zaufanie rodzi się tam, gdzie zasady są jasne od pierwszej rozmowy. Dlatego nasza komunikacja z Państwem pozostaje w pełni transparentna. Od samego początku precyzyjnie określamy zakres naszych działań, sposób zabezpieczenia prywatności podczas ceremonii oraz zasady współpracy z zewnętrznymi podmiotami, takimi jak floryści, oprawa muzyczna czy obsługa cmentarza.
+                </p>
+
+                <p data-i18n="art_p6">
+                    Jeśli zależy Państwu na uroczystości o charakterze zamkniętym, dbamy o odpowiednią organizację przestrzeni i dyskretne wsparcie logistyczne, tak aby rodzina oraz zaproszeni goście mogli skupić się wyłącznie na godnym pożegnaniu, bez obaw o obecność osób postronnych czy mediów.
+                </p>
+
+                <p data-i18n="art_p7">
+                    Każde życie zasługuje na godne upamiętnienie, a każda rodzina – na prawo do przeżywania straty na własnych warunkach. Jeśli poszukują Państwo partnera, który otoczy Państwa bliskich opieką opartą na takcie, zrozumieniu i bezwzględnej poufności, pozostajemy do Państwa dyspozycji.
+                </p>
+            </div>
+
+            <!-- Dolna nawigacja artykułu -->
+            <div class="mt-20 pt-10 border-t border-travertine flex flex-col sm:flex-row items-center justify-between gap-6">
+                <a href="../index.html#publikacje" class="inline-flex items-center gap-3 text-xs uppercase tracking-widestCustom text-charcoal hover:text-brass transition-colors">
+                    <span>←</span>
+                    <span data-i18n="art_back">Powrót do wszystkich publikacji</span>
+                </a>
+                <a href="../index.html#kontakt" class="inline-block bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500" data-i18n="art_cta">
+                    Umów poufną rozmowę
+                </a>
+            </div>
+
+        </div>
+    </article>
+
+    <!-- 4. SEKCJA KOMENTARZY POD PUBLIKACJĄ -->
+    <section id="komentarze" class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-travertine/20 border-b border-travertine">
+        <div class="max-w-3xl mx-auto">
+            
+            <div class="mb-12">
+                <p class="text-xs uppercase tracking-widestCustom text-brass mb-3" data-i18n="com_eyebrow">
+                    Dyskusja i Refleksje
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal mb-3" data-i18n="com_title">
+                    Komentarze do publikacji
+                </h2>
+                <p class="text-sm font-light text-graphite" data-i18n="com_desc">
+                    Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.
+                </p>
+            </div>
+
+            <!-- Lista komentarzy -->
+            <div id="comments-list" class="space-y-6 mb-14">
+                <!-- Komentarze renderowane dynamicznie -->
+            </div>
+
+            <!-- Formularz dodawania komentarza -->
+            <div class="bg-alabaster border border-travertine p-8 sm:p-10 rounded-sm">
+                <h3 class="font-serif text-2xl text-charcoal mb-6" data-i18n="com_form_title">
+                    Dodaj komentarz
+                </h3>
+
+                <form id="comment-form" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_author">
+                            Imię, inicjały lub podpis
+                        </label>
+                        <input type="text" id="comment-author" required data-i18n-ph="com_ph_author" placeholder="np. Anna M." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm">
                     </div>
 
-                    <p class="text-[10px] uppercase tracking-widestCustom text-brass mb-3" data-i18n="pub_card3_tag">
-                        Dyskrecja i Poufność
+                    <div>
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_text">
+                            Treść komentarza
+                        </label>
+                        <textarea id="comment-text" rows="4" required data-i18n-ph="com_ph_text" placeholder="Napisz swój komentarz..." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-[11px] font-light text-graphite/70 italic" data-i18n="com_storage_status">
+                            Zapis trwały aktywny
+                        </span>
+                        <button type="submit" class="bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500 cursor-pointer" data-i18n="com_submit">
+                            Opublikuj komentarz
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Komunikat po dodaniu komentarza -->
+                <div id="comment-toast" class="hidden mt-6 p-4 bg-travertine/40 border border-brass/60 text-xs text-charcoal rounded-sm" data-i18n="com_toast">
+                    Dziękujemy. Twój komentarz został opublikowany.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PIECZĘĆ MARKI PRZED STOPKĄ -->
+    <div class="py-16 sm:py-24 px-6 bg-alabaster flex justify-center">
+        <a href="../index.html" class="inline-block hover:opacity-80 transition-opacity">
+            <img src="../logo.png" alt="requiem.aeternam" class="h-28 sm:h-36 lg:h-40 w-auto object-contain">
+        </a>
+    </div>
+
+    <!-- STOPKA (FOOTER) -->
+    <footer class="bg-charcoal text-alabaster/80 py-16 px-6 sm:px-10 lg:px-16">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <span class="font-serif text-2xl tracking-wide text-alabaster block mb-1">requiem.aeternam</span>
+                <span class="text-xs font-light tracking-wider text-alabaster/60" data-i18n="footer_tagline">
+                    Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja
+                </span>
+            </div>
+            <div class="text-xs font-light text-alabaster/60 text-center sm:text-right">
+                <p data-i18n="footer_copy">&copy; 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).</p>
+                <p class="mt-1" data-i18n="footer_nda">Polityka prywatności i poufności (NDA)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SŁOWNIK TŁUMACZEŃ PL / EN ORAZ NAWIGACJA -->
+    <script>
+        const translations = {
+            pl: {
+                disclaimer_text: "Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej / Design Thinking. Marka requiem.aeternam jest konceptem edukacyjnym.",
+                nav_philosophy: "Pełnomocnictwo",
+                nav_scope: "Zakres opieki",
+                nav_publications: "Publikacje",
+                nav_reviews: "Opinie",
+                nav_faq: "FAQ",
+                nav_contact: "Poufny kontakt",
+                art_tag: "Dyskrecja i Poufność",
+                art_title: "Cisza, która chroni pamięć. O dyskrecji i zaufaniu w chwilach pożegnania",
+                art_lead: "Są momenty, które należą wyłącznie do najbliższych. Żałoba to przestrzeń głęboko intymna, wymagająca spokoju, poczucia bezpieczeństwa oraz pewności, że prywatność rodziny pozostanie nienaruszona. W świecie, w którym niemal każde wydarzenie bywa dokumentowane i udostępniane publicznie, my wybieramy inną drogę – drogę bezwzględnego szacunku dla ciszy.",
+                art_h2_1: "Dyskrecja jako fundament naszej pracy",
+                art_p1: "Dyskrecja nie jest dla nas jedynie standardem obsługi, lecz jedną z najważniejszych wartości rdzeniowych, na których zbudowaliśmy naszą markę. Rozumiemy, że powierzając nam organizację uroczystości pogrzebowej, oddają Państwo w nasze ręce nie tylko kwestie logistyczne, ale przede wszystkim zaufanie w jednym z najtrudniejszych momentów życia.",
+                art_p2: "Nasze podejście opiera się na estetyce quiet luxury, w której prawdziwa klasa wyraża się poprzez powściągliwość, takt i działanie na drugim planie. Jesteśmy obecni tam, gdzie jesteśmy potrzebni, czuwając nad perfekcyjnym przebiegiem ceremonii, jednak zawsze pozostajemy w cieniu – z pełnym poszanowaniem intymności przeżywanych przez Państwa emocji.",
+                art_h2_2: "Pełna poufność i ochrona prywatności",
+                art_p3: "Współpracujemy z rodzinami o różnych historiach i różnym stopniu rozpoznawalności. Niezależnie od tego, czy uroczystość ma charakter kameralny, czy dotyczy osoby znanej z życia publicznego, kultury lub biznesu, obowiązują u nas te same, bezkompromisowe zasady ochrony prywatności.",
+                art_p4: "W trosce o Państwa spokój gwarantujemy:",
+                art_li1_bold: "Brak publikacji w mediach społecznościowych",
+                art_li1_text: " – nigdy nie publikujemy na naszych profilach relacji, zdjęć ani informacji z organizowanych przez nas ceremonii. Dotyczy to również pogrzebów osób publicznych – wizerunek oraz historia Zmarłego i jego rodziny nigdy nie stanowią dla nas narzędzia budowania zasięgów.",
+                art_li2_bold: "Niewykorzystywanie nazwisk w celach promocyjnych",
+                art_li2_text: " – nie tworzymy portfolio opartego na nazwiskach naszych klientów, nie chwalimy się znanymi osobistościami, którym towarzyszyliśmy w ostatniej drodze, ani nie wykorzystujemy ich historii w komunikacji marketingowej.",
+                art_li3_bold: "Brak publicznych nekrologów bez wyraźnej woli rodziny",
+                art_li3_text: " – jakiekolwiek informacje o dacie i miejscu ceremonii pojawiają się w przestrzeni publicznej wyłącznie na wyraźne życzenie bliskich i w ściśle ustalonej przez nich formie.",
+                art_li4_bold: "Ścisłą ochronę informacji",
+                art_li4_text: " – wszystkie ustalenia, lista gości, przebieg uroczystości oraz dane osobowe objęte są pełną tajemnicą zawodową, przestrzeganą przez każdego członka naszego zespołu oraz sprawdzonych podwykonawców.",
+                art_h2_3: "Transparentność, która daje poczucie bezpieczeństwa",
+                art_p5: "Wierzymy, że prawdziwe zaufanie rodzi się tam, gdzie zasady są jasne od pierwszej rozmowy. Dlatego nasza komunikacja z Państwem pozostaje w pełni transparentna. Od samego początku precyzyjnie określamy zakres naszych działań, sposób zabezpieczenia prywatności podczas ceremonii oraz zasady współpracy z zewnętrznymi podmiotami, takimi jak floryści, oprawa muzyczna czy obsługa cmentarza.",
+                art_p6: "Jeśli zależy Państwu na uroczystości o charakterze zamkniętym, dbamy o odpowiednią organizację przestrzeni i dyskretne wsparcie logistyczne, tak aby rodzina oraz zaproszeni goście mogli skupić się wyłącznie na godnym pożegnaniu, bez obaw o obecność osób postronnych czy mediów.",
+                art_p7: "Każde życie zasługuje na godne upamiętnienie, a każda rodzina – na prawo do przeżywania straty na własnych warunkach. Jeśli poszukują Państwo partnera, który otoczy Państwa bliskich opieką opartą na takcie, zrozumieniu i bezwzględnej poufności, pozostajemy do Państwa dyspozycji.",
+                art_back: "Powrót do wszystkich publikacji",
+                art_cta: "Umów poufną rozmowę",
+                com_eyebrow: "Dyskusja i Refleksje",
+                com_title: "Komentarze do publikacji",
+                com_desc: "Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.",
+                com_empty: "Brak komentarzy. Bądź pierwszą osobą, która podzieli się refleksją.",
+                com_form_title: "Dodaj komentarz",
+                com_label_author: "Imię, inicjały lub podpis",
+                com_ph_author: "np. Anna M.",
+                com_label_text: "Treść komentarza",
+                com_ph_text: "Napisz swój komentarz...",
+                com_storage_status: "Zapis trwały aktywny",
+                com_submit: "Opublikuj komentarz",
+                com_toast: "Dziękujemy. Twój komentarz został opublikowany.",
+                com_reply_btn: "Odpowiedz",
+                com_reply_author_ph: "Twój podpis (np. Kancelaria requiem.aeternam lub Anna M.)",
+                com_reply_text_ph: "Treść odpowiedzi...",
+                com_reply_submit: "Wyślij odpowiedź",
+                btn_cancel: "Anuluj",
+                footer_tagline: "Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja",
+                footer_copy: "© 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).",
+                footer_nda: "Polityka prywatności i poufności (NDA)"
+            },
+            en: {
+                disclaimer_text: "Student academic project created for Applied Social Psychology / Design Thinking coursework. The brand requiem.aeternam is an educational concept.",
+                nav_philosophy: "Representation",
+                nav_scope: "Care",
+                nav_publications: "Journal",
+                nav_reviews: "Testimonials",
+                nav_faq: "FAQ",
+                nav_contact: "Contact",
+                art_tag: "Discretion & Confidentiality",
+                art_title: "The Silence That Protects Memory: On Discretion and Trust in Moments of Farewell",
+                art_lead: "There are moments that belong exclusively to those closest to us. Grief is a deeply intimate space requiring stillness, safety, and the certainty that a family's privacy remains untouched. In a world where nearly every event is documented and shared publicly, we choose a different path — one of absolute reverence for silence.",
+                art_h2_1: "Discretion as the Foundation of Our Work",
+                art_p1: "Discretion is not merely a service standard for us, but one of the defining core values upon which we built our practice. We understand that by entrusting us with arranging a funeral ceremony, you place in our hands not only logistics, but above all your trust during one of life's most profound moments.",
+                art_p2: "Our approach is rooted in the aesthetic of quiet luxury, where true grace is expressed through restraint, tact, and working behind the scenes. We are present wherever needed, ensuring the flawless flow of the ceremony, while always remaining in the background — honoring the intimacy of your emotions.",
+                art_h2_2: "Complete Confidentiality and Privacy Protection",
+                art_p3: "We work with families of varied backgrounds and levels of public visibility. Whether a service is intimate or honors a figure known from public life, culture, or business, the very same uncompromising principles of privacy protection apply.",
+                art_p4: "For your peace of mind, we guarantee:",
+                art_li1_bold: "Zero social media coverage",
+                art_li1_text: " — we never post reports, photographs, or details of the ceremonies we organize on our channels. This applies equally to services for public figures — the image and story of the Deceased and their family are never used to build reach.",
+                art_li2_bold: "No use of client names for promotion",
+                art_li2_text: " — we do not maintain a portfolio built on client names, boast of prominent figures we have accompanied on their final journey, or reference their stories in marketing.",
+                art_li3_bold: "No public obituaries without explicit family consent",
+                art_li3_text: " — any information regarding the date and venue of a ceremony is shared publicly solely at the explicit request of the family and in the exact form they approve.",
+                art_li4_bold: "Strict confidentiality of all information",
+                art_li4_text: " — every arrangement, guest list, ceremony schedule, and personal detail is bound by strict professional secrecy upheld by every member of our team and vetted partners.",
+                art_h2_3: "Transparency That Fosters Security",
+                art_p5: "We believe genuine trust is born where principles are clear from the very first conversation. That is why our communication with you remains entirely transparent. From the outset, we define our scope of representation, privacy safeguards during the service, and coordination with external partners such as florists, musicians, and cemetery authorities.",
+                art_p6: "Should you wish for a private, closed ceremony, we arrange spatial discretion and subtle logistical support so that family and invited guests may focus solely on a dignified farewell, free from concern about onlookers or media intrusion.",
+                art_p7: "Every life deserves dignified remembrance, and every family deserves the right to experience loss on their own terms. If you are seeking a trusted representative who will surround your loved ones with tact, empathy, and absolute confidentiality, we remain at your service.",
+                art_back: "Back to all publications",
+                art_cta: "Request a confidential consultation",
+                com_eyebrow: "Discussion & Reflections",
+                com_title: "Article Comments",
+                com_desc: "Share your reflection on this essay. Your comment will appear below.",
+                com_empty: "No comments yet. Be the first to share a reflection.",
+                com_form_title: "Leave a Comment",
+                com_label_author: "Name, initials, or signature",
+                com_ph_author: "e.g., Anna M.",
+                com_label_text: "Your comment",
+                com_ph_text: "Write your comment...",
+                com_storage_status: "Persistent storage active",
+                com_submit: "Publish Comment",
+                com_toast: "Thank you. Your comment has been published.",
+                com_reply_btn: "Reply",
+                com_reply_author_ph: "Your signature (e.g., requiem.aeternam Office or Anna M.)",
+                com_reply_text_ph: "Your reply...",
+                com_reply_submit: "Post Reply",
+                btn_cancel: "Cancel",
+                footer_tagline: "Bespoke Funeral Representation • Peace, Discretion, Perfection",
+                footer_copy: "© 2026 requiem.aeternam — Student academic project (Applied Social Psychology / Design Thinking).",
+                footer_nda: "Privacy & Confidentiality Policy (NDA)"
+            }
+        };
+
+        window.setLanguage = function(lang) {
+            document.documentElement.lang = lang;
+            document.title = lang === 'en'
+                ? 'The Silence That Protects Memory | requiem.aeternam'
+                : 'Cisza, która chroni pamięć | requiem.aeternam';
+
+            const btnPl = document.getElementById('btn-pl');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'pl') {
+                btnPl.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnEn.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            } else {
+                btnEn.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnPl.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            if (window.renderCommentsGlobal) {
+                window.renderCommentsGlobal();
+            }
+        };
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+
+    <!-- SKRYPT KOMENTARZY I ODPOWIEDZI (Firestore + localStorage fallback) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeFirestore, collection, addDoc, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const articleId = 'cisza-ktora-chroni-pamiec';
+        const storageKey = `ra_comments_${articleId}`;
+        const collectionName = `comments_${articleId}`;
+
+        let commentsState = [];
+        let useFirestore = false;
+        let db = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'requiem-aeternam-app';
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatEntryDate(item, lang) {
+            if (item && item.createdAt) {
+                const locale = lang === 'en' ? 'en-US' : 'pl-PL';
+                return new Date(item.createdAt).toLocaleDateString(locale, {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            return item && item.date ? item.date : '';
+        }
+
+        function renderComments() {
+            const list = document.getElementById('comments-list');
+            if (!list) return;
+            const currentLang = document.documentElement.lang || 'pl';
+            const t = translations[currentLang] || translations.pl;
+
+            if (commentsState.length === 0) {
+                list.innerHTML = `
+                    <p class="text-sm font-light italic text-graphite/70 border-l border-travertine pl-4">
+                        ${t.com_empty}
+                    </p>
+                `;
+                return;
+            }
+
+            list.innerHTML = commentsState.map((com, index) => {
+                const comKey = com.id || `local-${index}`;
+                const replies = Array.isArray(com.replies) ? com.replies : [];
+
+                const repliesHTML = replies.length > 0 ? `
+                    <div class="mt-5 pt-4 border-t border-travertine/70 space-y-3 pl-4 border-l-2 border-brass/50">
+                        ${replies.map(rep => `
+                            <div class="bg-travertine/20 p-4 rounded-sm">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-[11px] uppercase tracking-widestCustom text-brass font-medium">${escapeHTML(rep.author)}</span>
+                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(formatEntryDate(rep, currentLang))}</span>
+                                </div>
+                                <p class="text-sm font-light text-charcoal leading-relaxed whitespace-pre-line">${escapeHTML(rep.text)}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                <div class="bg-alabaster border border-travertine p-6 sm:p-8 rounded-sm transition-colors duration-500 hover:border-brass/50">
+                    <div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-travertine/70">
+                        <span class="text-xs uppercase tracking-widestCustom text-charcoal font-medium">
+                            ${escapeHTML(com.author)}
+                        </span>
+                        <div class="flex items-center gap-4 shrink-0">
+                            <span class="text-[11px] font-light text-graphite/60">
+                                ${escapeHTML(formatEntryDate(com, currentLang))}
+                            </span>
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
+                                ${t.com_reply_btn}
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base font-light leading-relaxed text-graphite whitespace-pre-line">
+                        ${escapeHTML(com.text)}
                     </p>
 
-                    <h3 class="font-serif text-2xl text-charcoal leading-snug mb-3 group-hover:text-brass transition-colors duration-300" data-i18n="pub_card3_title">
-                        Cisza, która chroni pamięć. O dyskrecji i zaufaniu w chwilach pożegnania
-                    </h3>
+                    ${repliesHTML}
 
-                    <p class="text-sm text-graphite font-light leading-relaxed mb-5" data-i18n="pub_card3_excerpt">
-                        Są momenty, które należą wyłącznie do najbliższych. Żałoba to przestrzeń głęboko intymna, wymagająca spokoju, poczucia bezpieczeństwa oraz pewności, że prywatność rodziny pozostanie nienaruszona...
-                    </p>
+                    <!-- Rozwijany formularz odpowiedzi pod komentarzem -->
+                    <form id="comment-reply-form-${comKey}" onsubmit="submitCommentReply(event, '${comKey}', ${index})" class="hidden mt-5 pt-4 border-t border-travertine space-y-3">
+                        <input type="text" name="replyAuthor" required placeholder="${t.com_reply_author_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                        <textarea name="replyText" rows="2" required placeholder="${t.com_reply_text_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                        <div class="flex justify-end gap-3">
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-graphite hover:text-charcoal px-3 py-1.5 cursor-pointer">
+                                ${t.btn_cancel}
+                            </button>
+                            <button type="submit" class="bg-charcoal text-alabaster text-[11px] uppercase tracking-widestCustom px-5 py-2 rounded-sm hover:bg-brass transition-colors cursor-pointer">
+                                ${t.com_reply_submit}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            }).join('');
+        }
 
-                    <span class="inline-flex items-center gap-3 text-[10px] uppercase tracking-widestCustom text-charcoal">
-                        <span data-i18n="pub_card3_read">Czytaj artykuł</span>
-                        <span class="transition-transform duration-300 group-hover:translate-x-2">→</span>
-                    </span>
+        window.renderCommentsGlobal = renderComments;
 
-                </a>
+        window.toggleCommentReplyForm = function(comKey) {
+            const form = document.getElementById(`comment-reply-form-${comKey}`);
+            if (form) form.classList.toggle('hidden');
+        };
+
+        window.submitCommentReply = async function(e, comKey, index) {
+            e.preventDefault();
+            const form = e.target;
+            const author = form.replyAuthor.value.trim();
+            const text = form.replyText.value.trim();
+            if (!author || !text) return;
+
+            const newReply = {
+                author,
+                text,
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            const targetComment = commentsState[index];
+            const updatedReplies = [...(Array.isArray(targetComment.replies) ? targetComment.replies : []), newReply];
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser && targetComment.id) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionName, targetComment.id);
+                    await updateDoc(docRef, { replies: updatedReplies });
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu odpowiedzi w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                commentsState[index].replies = updatedReplies;
+                const savedComments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                if (savedComments[index]) {
+                    savedComments[index].replies = updatedReplies;
+                    localStorage.setItem(storageKey, JSON.stringify(savedComments));
+                }
+                renderComments();
+            }
+        };
+
+        function loadFromLocalStorage() {
+            try {
+                commentsState = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            } catch (e) {
+                commentsState = [];
+            }
+            renderComments();
+        }
+
+        async function initStorage() {
+            renderComments();
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyD4wmDbYRbC_L3sxhbJtsLTdTFPvlTrM5E",
+                authDomain: "zaklad-pogrzebowy.firebaseapp.com",
+                databaseURL: "https://zaklad-pogrzebowy-default-rtdb.europe-west1.firebasedatabase.app",
+                projectId: "zaklad-pogrzebowy",
+                storageBucket: "zaklad-pogrzebowy.firebasestorage.app",
+                messagingSenderId: "304755106748",
+                appId: "1:304755106748:web:31567f501b964c036601b9",
+                measurementId: "G-CCCPER6KML"
+            };
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = initializeFirestore(app, {
+                    experimentalForceLongPolling: true
+                });
+
+                await signInAnonymously(auth);
+                currentUser = auth.currentUser;
+
+                if (currentUser) {
+                    useFirestore = true;
+                    const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', collectionName);
+                    onSnapshot(commentsRef, (snapshot) => {
+                        const cloudComments = [];
+                        snapshot.forEach(doc => cloudComments.push({ id: doc.id, ...doc.data() }));
+                        cloudComments.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        commentsState = cloudComments;
+                        renderComments();
+                    }, (err) => {
+                        console.warn("Firestore comments fallback:", err);
+                        loadFromLocalStorage();
+                    });
+                    return;
+                }
+            } catch (err) {
+                console.warn("Błąd połączenia z Firebase, przełączam na tryb lokalny:", err);
+            }
+
+            loadFromLocalStorage();
+        }
+
+        document.getElementById('comment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const author = document.getElementById('comment-author').value.trim();
+            const text = document.getElementById('comment-text').value.trim();
+
+            if (!author || !text) return;
+
+            const newComment = {
+                author,
+                text,
+                replies: [],
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', collectionName), newComment);
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu komentarza w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                const savedComments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                savedComments.unshift(newComment);
+                localStorage.setItem(storageKey, JSON.stringify(savedComments));
+                commentsState = [newComment, ...commentsState];
+                renderComments();
+            }
+
+            e.target.reset();
+            const toast = document.getElementById('comment-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 5000);
+        });
+
+        initStorage();
+    </script>
+    
+</body>
+</html>
