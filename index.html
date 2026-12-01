@@ -727,10 +727,11 @@
 
     <!-- SKRYPTY: Tłumaczenia PL/EN, Publikacje, Opinie (Firestore + localStorage fallback dla GitHub Pages) -->
     <!-- SKRYPTY: Opinie (Firestore + localStorage fallback dla GitHub Pages) -->
+    <!-- SKRYPTY: Opinie i Odpowiedzi (Firestore + localStorage fallback dla GitHub Pages) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { initializeFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, collection, addDoc, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const defaultReviews = [];
 
@@ -748,11 +749,32 @@
             return div.innerHTML;
         }
 
-        // Renderowanie sekcji Opinie
+        // Renderowanie sekcji Opinie wraz z odpowiedziami
         function renderReviews() {
             const list = document.getElementById('reviews-list');
             if (!list) return;
-            list.innerHTML = reviewsState.map(rev => `
+            const currentLang = document.documentElement.lang || 'pl';
+            const t = translations[currentLang] || translations.pl;
+
+            list.innerHTML = reviewsState.map((rev, index) => {
+                const revKey = rev.id || `local-${index}`;
+                const replies = Array.isArray(rev.replies) ? rev.replies : [];
+
+                const repliesHTML = replies.length > 0 ? `
+                    <div class="mt-6 pt-5 border-t border-travertine/70 space-y-4 pl-4 border-l-2 border-brass/50">
+                        ${replies.map(rep => `
+                            <div class="bg-travertine/20 p-4 rounded-sm">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-[11px] uppercase tracking-widestCustom text-brass font-medium">${escapeHTML(rep.author)}</span>
+                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(rep.date)}</span>
+                                </div>
+                                <p class="text-sm font-light text-charcoal leading-relaxed">${escapeHTML(rep.text)}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
                 <div class="bg-alabaster border border-travertine p-8 sm:p-10 rounded-sm flex flex-col justify-between transition-colors duration-500 hover:border-brass/50">
                     <div>
                         <div class="text-brass font-serif text-3xl leading-none mb-4">“</div>
@@ -760,16 +782,90 @@
                             ${escapeHTML(rev.text.replace(/^„|”$/g, ''))}
                         </p>
                     </div>
-                    <div class="pt-5 border-t border-travertine flex items-center justify-between gap-4">
-                        <div>
-                            <p class="text-xs uppercase tracking-widestCustom text-charcoal font-medium">${escapeHTML(rev.author)}</p>
-                            ${rev.context ? `<p class="text-xs font-light text-graphite mt-0.5">${escapeHTML(rev.context)}</p>` : ''}
+
+                    <div>
+                        <div class="pt-5 border-t border-travertine flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-widestCustom text-charcoal font-medium">${escapeHTML(rev.author)}</p>
+                                ${rev.context ? `<p class="text-xs font-light text-graphite mt-0.5">${escapeHTML(rev.context)}</p>` : ''}
+                            </div>
+                            <div class="flex items-center gap-4 shrink-0">
+                                <span class="text-[11px] font-light text-graphite/60">${escapeHTML(rev.date)}</span>
+                                <button type="button" onclick="toggleReplyForm('${revKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
+                                    ${t.rev_reply_btn}
+                                </button>
+                            </div>
                         </div>
-                        <span class="text-[11px] font-light text-graphite/60 shrink-0">${escapeHTML(rev.date)}</span>
+
+                        ${repliesHTML}
+
+                        <!-- Rozwijany formularz odpowiedzi pod konkretną opinią -->
+                        <form id="reply-form-${revKey}" onsubmit="submitReply(event, '${revKey}', ${index})" class="hidden mt-5 pt-5 border-t border-travertine space-y-3">
+                            <input type="text" name="replyAuthor" required placeholder="${t.rev_reply_author_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                            <textarea name="replyText" rows="2" required placeholder="${t.rev_reply_text_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                            <div class="flex justify-end gap-3">
+                                <button type="button" onclick="toggleReplyForm('${revKey}')" class="text-[11px] uppercase tracking-widestCustom text-graphite hover:text-charcoal px-3 py-1.5 cursor-pointer">
+                                    ${t.btn_cancel}
+                                </button>
+                                <button type="submit" class="bg-charcoal text-alabaster text-[11px] uppercase tracking-widestCustom px-5 py-2 rounded-sm hover:bg-brass transition-colors cursor-pointer">
+                                    ${t.rev_reply_submit}
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
+
+        // Udostępnienie renderReviews globalnie (aby przełącznik języka PL/EN mógł odświeżać przyciski)
+        window.renderReviewsGlobal = renderReviews;
+
+        // Pokazywanie / ukrywanie formularza odpowiedzi
+        window.toggleReplyForm = function(revKey) {
+            const form = document.getElementById(`reply-form-${revKey}`);
+            if (form) form.classList.toggle('hidden');
+        };
+
+        // Zapisywanie odpowiedzi do opinii (Firestore + fallback localStorage)
+        window.submitReply = async function(e, revKey, index) {
+            e.preventDefault();
+            const form = e.target;
+            const author = form.replyAuthor.value.trim();
+            const text = form.replyText.value.trim();
+            if (!author || !text) return;
+
+            const newReply = {
+                author,
+                text,
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            const targetReview = reviewsState[index];
+            const updatedReplies = [...(Array.isArray(targetReview.replies) ? targetReview.replies : []), newReply];
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser && targetReview.id) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'reviews', targetReview.id);
+                    await updateDoc(docRef, { replies: updatedReplies });
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu odpowiedzi w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                reviewsState[index].replies = updatedReplies;
+                const savedRevs = JSON.parse(localStorage.getItem('ra_reviews') || '[]');
+                if (savedRevs[index]) {
+                    savedRevs[index].replies = updatedReplies;
+                    localStorage.setItem('ra_reviews', JSON.stringify(savedRevs));
+                }
+                renderReviews();
+            }
+        };
 
         // Ładowanie z localStorage (dla hostingu statycznego np. GitHub Pages)
         function loadFromLocalStorage() {
@@ -844,6 +940,7 @@
                 author,
                 context,
                 text,
+                replies: [],
                 date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
                 createdAt: Date.now()
             };
