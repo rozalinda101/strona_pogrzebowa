@@ -1228,6 +1228,9 @@
                 btnEn.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
                 btnPl.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
             }
+            if (window.renderReviewsGlobal) {
+                window.renderReviewsGlobal();
+            }
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
