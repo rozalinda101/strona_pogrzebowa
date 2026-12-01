@@ -68,12 +68,12 @@
 
     <!-- 0. SUBTELNY PASEK INFORMACYJNY -->
     <div class="bg-charcoal text-alabaster/90 text-[11px] sm:text-xs tracking-wide py-2.5 px-4 text-center border-b border-brass/30 relative z-50">
-        <p>
-            Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej. Marka <span class="font-serif italic text-brassLight">requiem.aeternam</span> jest konceptem edukacyjnym.
+        <p data-i18n="disclaimer_text">
+            Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej. Marka requiem.aeternam jest konceptem edukacyjnym.
         </p>
     </div>
 
-    <!-- 1. MINIMALISTYCZNA NAWIGACJA (Identyczna jak na stronie głównej) -->
+    <!-- 1. MINIMALISTYCZNA NAWIGACJA -->
     <header id="navbar" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 bg-alabaster/95 backdrop-blur-md border-b border-travertine">
         <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 h-20 sm:h-24 flex items-center justify-between">
             
@@ -84,20 +84,20 @@
 
             <!-- Linki nawigacyjne (Desktop) -->
             <nav class="hidden xl:flex items-center space-x-8 text-xs uppercase tracking-widestCustom text-graphite">
-                <a href="../index.html#filozofia" class="nav-link hover:text-charcoal transition-colors">Pełnomocnictwo</a>
-                <a href="../index.html#zakres" class="nav-link hover:text-charcoal transition-colors">Zakres opieki</a>
-                <a href="../index.html#publikacje" class="nav-link text-charcoal transition-colors">Publikacje</a>
-                <a href="../index.html#opinie" class="nav-link hover:text-charcoal transition-colors">Opinie</a>
-                <a href="../index.html#faq" class="nav-link hover:text-charcoal transition-colors">FAQ</a>
-                <a href="../index.html#kontakt" class="nav-link hover:text-charcoal transition-colors">Poufny kontakt</a>
+                <a href="../index.html#filozofia" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="nav-link text-charcoal transition-colors" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_contact">Poufny kontakt</a>
             </nav>
 
             <!-- Przełącznik języka PL / EN oraz przycisk menu mobilnego -->
             <div class="flex items-center space-x-5">
                 <div class="flex items-center text-xs tracking-widestCustom border border-travertine rounded-full px-3 py-1.5 bg-alabaster">
-                    <span class="font-medium text-charcoal px-1.5">PL</span>
+                    <button id="btn-pl" onclick="setLanguage('pl')" class="font-medium text-charcoal transition-colors px-1.5 cursor-pointer">PL</button>
                     <span class="text-brass/50">|</span>
-                    <a href="../index.html" class="font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5">EN</a>
+                    <button id="btn-en" onclick="setLanguage('en')" class="font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer">EN</button>
                 </div>
 
                 <!-- Przycisk menu mobilnego -->
@@ -112,12 +112,12 @@
         <!-- Rozwijane menu mobilne -->
         <div id="mobile-menu" class="hidden xl:hidden bg-alabaster border-b border-travertine px-6 py-8">
             <nav class="flex flex-col space-y-5 text-xs uppercase tracking-widestCustom text-graphite text-center">
-                <a href="../index.html#filozofia" class="mobile-link py-2 hover:text-charcoal">Pełnomocnictwo</a>
-                <a href="../index.html#zakres" class="mobile-link py-2 hover:text-charcoal">Zakres opieki</a>
-                <a href="../index.html#publikacje" class="mobile-link py-2 hover:text-charcoal">Publikacje</a>
-                <a href="../index.html#opinie" class="mobile-link py-2 hover:text-charcoal">Opinie</a>
-                <a href="../index.html#faq" class="mobile-link py-2 hover:text-charcoal">FAQ</a>
-                <a href="../index.html#kontakt" class="mobile-link py-2 text-brass font-medium">Poufny kontakt</a>
+                <a href="../index.html#filozofia" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="mobile-link py-2 text-brass font-medium" data-i18n="nav_contact">Poufny kontakt</a>
             </nav>
         </div>
     </header>
@@ -137,13 +137,13 @@
             
             <!-- Metadane nad nagłówkiem -->
             <div class="flex items-center gap-4 text-xs uppercase tracking-widestCustom text-brass mb-6">
-                <span>O nas</span>
+                <span data-i18n="art_tag">O nas</span>
                 <span class="text-travertine">•</span>
                 <span class="text-graphite/70">@requiem.aeternam</span>
             </div>
 
             <!-- Główny tytuł artykułu -->
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.2rem] font-normal leading-[1.18] text-charcoal mb-8">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.2rem] font-normal leading-[1.18] text-charcoal mb-8" data-i18n="art_title">
                 O nas – Requiem Aeternam
             </h1>
 
@@ -151,53 +151,56 @@
             <div class="w-16 h-[1px] bg-brass mb-10"></div>
 
             <!-- Wstęp / Lead -->
-            <p class="font-serif italic text-xl sm:text-2xl text-charcoal/90 leading-relaxed mb-12">
+            <p class="font-serif italic text-xl sm:text-2xl text-charcoal/90 leading-relaxed mb-12" data-i18n="art_lead">
                 Dom pogrzebowy Requiem Aeternam powstał z bardzo osobistego doświadczenia. Kiedy sami stanęliśmy w obliczu straty bliskiej osoby, zderzyliśmy się z rzeczywistością, na którą nikt nie jest przygotowany.
             </p>
 
             <!-- Właściwa treść artykułu -->
             <div class="space-y-8 text-base sm:text-lg font-light leading-relaxed text-graphite">
-                <p>
+                <p data-i18n="art_p1">
                     W chwili głębokiej żałoby, gdy jedynym pragnieniem jest cisza i możliwość pożegnania w gronie najbliższych, zmuszeni byliśmy mierzyć się z bezduszną biurokracją, chaotyczną logistyką i brakiem standardów, które oddawałyby należyty szacunek życiu, jakie właśnie dobiegło końca.
                 </p>
 
-                <p>
+                <p data-i18n="art_p2">
                     Zrozumieliśmy wtedy, że brakuje miejsca, które przejmie ten ciężar w sposób całkowity, bezszelestny i bezkompromisowy. Tak narodziła się idea Requiem Aeternam.
                 </p>
 
-                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4">
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_1">
                     Nasza filozofia: Odpowiedzialność, dyskrecja, perfekcja
                 </h2>
 
-                <p>
+                <p data-i18n="art_p3">
                     Wiemy, że nasi Klienci to osoby o ugruntowanej pozycji, przyzwyczajone do najwyższej jakości i ceniące swój czas oraz prywatność. W chwilach tak intymnych jak pożegnanie bliskiego człowieka, nie ma miejsca na przypadkowość czy niedopowiedzenia. Naszą pracę opieramy na trzech fundamentach:
                 </p>
 
                 <ul class="space-y-5 border-l border-brass pl-6 sm:pl-8 py-2 my-6">
                     <li>
-                        <strong class="font-medium text-charcoal">Odpowiedzialność.</strong> Bierzemy na siebie pełen ciężar organizacyjny, prawny i logistyczny. Od momentu naszego pierwszego kontaktu stajemy się Państwa jedynym opiekunem i doradcą, gwarantując spokój w tym najtrudniejszym czasie.
+                        <strong class="font-medium text-charcoal" data-i18n="art_li1_bold">Odpowiedzialność.</strong>
+                        <span data-i18n="art_li1_text">Bierzemy na siebie pełen ciężar organizacyjny, prawny i logistyczny. Od momentu naszego pierwszego kontaktu stajemy się Państwa jedynym opiekunem i doradcą, gwarantując spokój w tym najtrudniejszym czasie.</span>
                     </li>
                     <li>
-                        <strong class="font-medium text-charcoal">Dyskrecja.</strong> Szanujemy Państwa prywatność i status. Działamy w tle – z najwyższym taktem, wyczuciem i pełną poufnością, chroniąc rodzinę przed zgiełkiem oraz niepożądaną uwagą.
+                        <strong class="font-medium text-charcoal" data-i18n="art_li2_bold">Dyskrecja.</strong>
+                        <span data-i18n="art_li2_text">Szanujemy Państwa prywatność i status. Działamy w tle – z najwyższym taktem, wyczuciem i pełną poufnością, chroniąc rodzinę przed zgiełkiem oraz niepożądaną uwagą.</span>
                     </li>
                     <li>
-                        <strong class="font-medium text-charcoal">Perfekcja.</strong> Każdy detal ceremonii – od oprawy florystycznej i muzycznej, przez dobór lokalizacji, aż po najmniejszy element protokołu – jest dopracowany z jubilerską precyzją, by godnie upamiętnić dorobek i osobowość Zmarłego.
+                        <strong class="font-medium text-charcoal" data-i18n="art_li3_bold">Perfekcja.</strong>
+                        <span data-i18n="art_li3_text">Każdy detal ceremonii – od oprawy florystycznej i muzycznej, przez dobór lokalizacji, aż po najmniejszy element protokołu – jest dopracowany z jubilerską precyzją, by godnie upamiętnić dorobek i osobowość Zmarłego.</span>
                     </li>
                 </ul>
 
-                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4">
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_2">
                     Jedno spotkanie. Pełne odciążenie.
                 </h2>
 
-                <p>
+                <p data-i18n="art_p4">
                     Wierzymy, że czas żałoby należy wyłącznie do Państwa. Dlatego stworzyliśmy model współpracy, który ogranicza formalności do absolutnego minimum.
                 </p>
 
-                <p>
+                <p data-i18n="art_p5">
                     Wystarczy jedno, spokojne spotkanie – w naszym kameralnym biurze lub w zaciszu Państwa domu – podczas którego wysłuchamy Państwa oczekiwań i poznamy historię Bliskiej Osoby. Na podstawie udzielonego nam pełnomocnictwa przejmujemy wszystkie dalsze kroki: od reprezentacji przed urzędami i instytucjami, przez koordynację dostawców, aż po czuwanie nad przebiegiem całej uroczystości.
                 </p>
 
-                <p>
+                <p data-i18n="art_p6">
                     W Requiem Aeternam dbamy o wszystko, co wymaga organizacji, aby Państwo mogli skupić się wyłącznie na tym, co najważniejsze – na pamięci, bliskości i godnym pożegnaniu.
                 </p>
             </div>
@@ -206,9 +209,9 @@
             <div class="mt-20 pt-10 border-t border-travertine flex flex-col sm:flex-row items-center justify-between gap-6">
                 <a href="../index.html#publikacje" class="inline-flex items-center gap-3 text-xs uppercase tracking-widestCustom text-charcoal hover:text-brass transition-colors">
                     <span>←</span>
-                    <span>Powrót do wszystkich publikacji</span>
+                    <span data-i18n="art_back">Powrót do wszystkich publikacji</span>
                 </a>
-                <a href="../index.html#kontakt" class="inline-block bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500">
+                <a href="../index.html#kontakt" class="inline-block bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500" data-i18n="art_cta">
                     Umów poufną rozmowę
                 </a>
             </div>
@@ -221,13 +224,13 @@
         <div class="max-w-3xl mx-auto">
             
             <div class="mb-12">
-                <p class="text-xs uppercase tracking-widestCustom text-brass mb-3">
+                <p class="text-xs uppercase tracking-widestCustom text-brass mb-3" data-i18n="com_eyebrow">
                     Dyskusja i Refleksje
                 </p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal mb-3">
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal mb-3" data-i18n="com_title">
                     Komentarze do publikacji
                 </h2>
-                <p class="text-sm font-light text-graphite">
+                <p class="text-sm font-light text-graphite" data-i18n="com_desc">
                     Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.
                 </p>
             </div>
@@ -239,37 +242,37 @@
 
             <!-- Formularz dodawania komentarza -->
             <div class="bg-alabaster border border-travertine p-8 sm:p-10 rounded-sm">
-                <h3 class="font-serif text-2xl text-charcoal mb-6">
+                <h3 class="font-serif text-2xl text-charcoal mb-6" data-i18n="com_form_title">
                     Dodaj komentarz
                 </h3>
 
                 <form id="comment-form" class="space-y-6">
                     <div>
-                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2">
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_author">
                             Imię, inicjały lub podpis
                         </label>
-                        <input type="text" id="comment-author" required placeholder="np. Anna M." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                        <input type="text" id="comment-author" required data-i18n-ph="com_ph_author" placeholder="np. Anna M." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2">
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_text">
                             Treść komentarza
                         </label>
-                        <textarea id="comment-text" rows="4" required placeholder="Napisz swój komentarz..." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                        <textarea id="comment-text" rows="4" required data-i18n-ph="com_ph_text" placeholder="Napisz swój komentarz..." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
                     </div>
 
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <span class="text-[11px] font-light text-graphite/70 italic">
+                        <span class="text-[11px] font-light text-graphite/70 italic" data-i18n="com_storage_status">
                             Zapis trwały aktywny
                         </span>
-                        <button type="submit" class="bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500 cursor-pointer">
+                        <button type="submit" class="bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500 cursor-pointer" data-i18n="com_submit">
                             Opublikuj komentarz
                         </button>
                     </div>
                 </form>
 
                 <!-- Komunikat po dodaniu komentarza -->
-                <div id="comment-toast" class="hidden mt-6 p-4 bg-travertine/40 border border-brass/60 text-xs text-charcoal rounded-sm">
+                <div id="comment-toast" class="hidden mt-6 p-4 bg-travertine/40 border border-brass/60 text-xs text-charcoal rounded-sm" data-i18n="com_toast">
                     Dziękujemy. Twój komentarz został opublikowany.
                 </div>
             </div>
@@ -282,16 +285,166 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="text-center sm:text-left">
                 <span class="font-serif text-2xl tracking-wide text-alabaster block mb-1">requiem.aeternam</span>
-                <span class="text-xs font-light tracking-wider text-alabaster/60">
+                <span class="text-xs font-light tracking-wider text-alabaster/60" data-i18n="footer_tagline">
                     Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja
                 </span>
             </div>
             <div class="text-xs font-light text-alabaster/60 text-center sm:text-right">
-                <p>&copy; 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).</p>
-                <p class="mt-1">Polityka prywatności i poufności (NDA)</p>
+                <p data-i18n="footer_copy">&copy; 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).</p>
+                <p class="mt-1" data-i18n="footer_nda">Polityka prywatności i poufności (NDA)</p>
             </div>
         </div>
     </footer>
+
+    <!-- SŁOWNIK TŁUMACZEŃ PL / EN ORAZ NAWIGACJA -->
+    <script>
+        const translations = {
+            pl: {
+                disclaimer_text: "Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej. Marka requiem.aeternam jest konceptem edukacyjnym.",
+                nav_philosophy: "Pełnomocnictwo",
+                nav_scope: "Zakres opieki",
+                nav_publications: "Publikacje",
+                nav_reviews: "Opinie",
+                nav_faq: "FAQ",
+                nav_contact: "Poufny kontakt",
+                art_tag: "O nas",
+                art_title: "O nas – Requiem Aeternam",
+                art_lead: "Dom pogrzebowy Requiem Aeternam powstał z bardzo osobistego doświadczenia. Kiedy sami stanęliśmy w obliczu straty bliskiej osoby, zderzyliśmy się z rzeczywistością, na którą nikt nie jest przygotowany.",
+                art_p1: "W chwili głębokiej żałoby, gdy jedynym pragnieniem jest cisza i możliwość pożegnania w gronie najbliższych, zmuszeni byliśmy mierzyć się z bezduszną biurokracją, chaotyczną logistyką i brakiem standardów, które oddawałyby należyty szacunek życiu, jakie właśnie dobiegło końca.",
+                art_p2: "Zrozumieliśmy wtedy, że brakuje miejsca, które przejmie ten ciężar w sposób całkowity, bezszelestny i bezkompromisowy. Tak narodziła się idea Requiem Aeternam.",
+                art_h2_1: "Nasza filozofia: Odpowiedzialność, dyskrecja, perfekcja",
+                art_p3: "Wiemy, że nasi Klienci to osoby o ugruntowanej pozycji, przyzwyczajone do najwyższej jakości i ceniące swój czas oraz prywatność. W chwilach tak intymnych jak pożegnanie bliskiego człowieka, nie ma miejsca na przypadkowość czy niedopowiedzenia. Naszą pracę opieramy na trzech fundamentach:",
+                art_li1_bold: "Odpowiedzialność.",
+                art_li1_text: "Bierzemy na siebie pełen ciężar organizacyjny, prawny i logistyczny. Od momentu naszego pierwszego kontaktu stajemy się Państwa jedynym opiekunem i doradcą, gwarantując spokój w tym najtrudniejszym czasie.",
+                art_li2_bold: "Dyskrecja.",
+                art_li2_text: "Szanujemy Państwa prywatność i status. Działamy w tle – z najwyższym taktem, wyczuciem i pełną poufnością, chroniąc rodzinę przed zgiełkiem oraz niepożądaną uwagą.",
+                art_li3_bold: "Perfekcja.",
+                art_li3_text: "Każdy detal ceremonii – od oprawy florystycznej i muzycznej, przez dobór lokalizacji, aż po najmniejszy element protokołu – jest dopracowany z jubilerską precyzją, by godnie upamiętnić dorobek i osobowość Zmarłego.",
+                art_h2_2: "Jedno spotkanie. Pełne odciążenie.",
+                art_p4: "Wierzymy, że czas żałoby należy wyłącznie do Państwa. Dlatego stworzyliśmy model współpracy, który ogranicza formalności do absolutnego minimum.",
+                art_p5: "Wystarczy jedno, spokojne spotkanie – w naszym kameralnym biurze lub w zaciszu Państwa domu – podczas którego wysłuchamy Państwa oczekiwań i poznamy historię Bliskiej Osoby. Na podstawie udzielonego nam pełnomocnictwa przejmujemy wszystkie dalsze kroki: od reprezentacji przed urzędami i instytucjami, przez koordynację dostawców, aż po czuwanie nad przebiegiem całej uroczystości.",
+                art_p6: "W Requiem Aeternam dbamy o wszystko, co wymaga organizacji, aby Państwo mogli skupić się wyłącznie na tym, co najważniejsze – na pamięci, bliskości i godnym pożegnaniu.",
+                art_back: "Powrót do wszystkich publikacji",
+                art_cta: "Umów poufną rozmowę",
+                com_eyebrow: "Dyskusja i Refleksje",
+                com_title: "Komentarze do publikacji",
+                com_desc: "Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.",
+                com_empty: "Brak komentarzy. Bądź pierwszą osobą, która podzieli się refleksją.",
+                com_form_title: "Dodaj komentarz",
+                com_label_author: "Imię, inicjały lub podpis",
+                com_ph_author: "np. Anna M.",
+                com_label_text: "Treść komentarza",
+                com_ph_text: "Napisz swój komentarz...",
+                com_storage_status: "Zapis trwały aktywny",
+                com_submit: "Opublikuj komentarz",
+                com_toast: "Dziękujemy. Twój komentarz został opublikowany.",
+                com_reply_btn: "Odpowiedz",
+                com_reply_author_ph: "Twój podpis (np. Kancelaria requiem.aeternam lub Anna M.)",
+                com_reply_text_ph: "Treść odpowiedzi...",
+                com_reply_submit: "Wyślij odpowiedź",
+                btn_cancel: "Anuluj",
+                footer_tagline: "Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja",
+                footer_copy: "© 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).",
+                footer_nda: "Polityka prywatności i poufności (NDA)"
+            },
+            en: {
+                disclaimer_text: "Student academic project created for Applied Social Psychology coursework. The brand requiem.aeternam is an educational concept.",
+                nav_philosophy: "Representation",
+                nav_scope: "Scope of Care",
+                nav_publications: "Publications",
+                nav_reviews: "Reviews",
+                nav_faq: "FAQ",
+                nav_contact: "Confidential Contact",
+                art_tag: "About Us",
+                art_title: "About Us – Requiem Aeternam",
+                art_lead: "Requiem Aeternam was born from a deeply personal experience. When we ourselves faced the loss of a loved one, we collided with a reality for which no one is ever prepared.",
+                art_p1: "In moments of profound grief, when the sole desire is stillness and the space to bid farewell among closest family, we were forced to confront soulless bureaucracy, chaotic logistics, and a lack of standards that would honor a life just concluded.",
+                art_p2: "It was then we realized there was no place willing to assume this burden completely, silently, and without compromise. Thus, the vision of Requiem Aeternam was conceived.",
+                art_h2_1: "Our Philosophy: Responsibility, Discretion, Perfection",
+                art_p3: "We understand that our Clients are individuals of established standing, accustomed to uncompromising quality and protective of their time and privacy. In moments as intimate as bidding farewell to a loved one, there is no room for chance or ambiguity. Our work rests upon three pillars:",
+                art_li1_bold: "Responsibility.",
+                art_li1_text: "We assume the entire organizational, legal, and logistical burden. From our very first conversation, we become your sole guardian and advisor, ensuring serenity during this most difficult time.",
+                art_li2_bold: "Discretion.",
+                art_li2_text: "We respect your privacy and stature. We operate quietly behind the scenes — with utmost tact, sensitivity, and strict confidentiality, shielding your family from commotion and unwanted attention.",
+                art_li3_bold: "Perfection.",
+                art_li3_text: "Every detail of the ceremony — from floral artistry and live chamber music to venue curation and the finest element of protocol — is crafted with jewel-like precision to honor the legacy and character of the Deceased.",
+                art_h2_2: "One Meeting. Complete Relief.",
+                art_p4: "We believe that the time of mourning belongs exclusively to you. That is why we designed a model of representation that reduces formalities to an absolute minimum.",
+                art_p5: "A single, unhurried meeting — in our private Warsaw office or in the quiet comfort of your home — is all it takes for us to listen to your wishes and learn the story of your Loved One. Acting under your formal authorization, we handle every subsequent step: from representation before civil registries and institutions, through vendor coordination, to overseeing the entire ceremony.",
+                art_p6: "At Requiem Aeternam, we take care of everything that requires organization, so you may focus solely on what matters most — remembrance, closeness, and a dignified farewell.",
+                art_back: "Back to all publications",
+                art_cta: "Request a confidential consultation",
+                com_eyebrow: "Discussion & Reflections",
+                com_title: "Article Comments",
+                com_desc: "Share your reflection on this essay. Your comment will appear below.",
+                com_empty: "No comments yet. Be the first to share a reflection.",
+                com_form_title: "Leave a Comment",
+                com_label_author: "Name, initials, or signature",
+                com_ph_author: "e.g., Anna M.",
+                com_label_text: "Your comment",
+                com_ph_text: "Write your comment...",
+                com_storage_status: "Persistent storage active",
+                com_submit: "Publish Comment",
+                com_toast: "Thank you. Your comment has been published.",
+                com_reply_btn: "Reply",
+                com_reply_author_ph: "Your signature (e.g., requiem.aeternam Office or Anna M.)",
+                com_reply_text_ph: "Your reply...",
+                com_reply_submit: "Post Reply",
+                btn_cancel: "Cancel",
+                footer_tagline: "Bespoke Funeral Representation • Peace, Discretion, Perfection",
+                footer_copy: "© 2026 requiem.aeternam — Student academic project (Applied Social Psychology / Design Thinking).",
+                footer_nda: "Privacy & Confidentiality Policy (NDA)"
+            }
+        };
+
+        window.setLanguage = function(lang) {
+            document.documentElement.lang = lang;
+            document.title = lang === 'en'
+                ? 'About Us – Requiem Aeternam | requiem.aeternam'
+                : 'O nas – Requiem Aeternam | requiem.aeternam';
+
+            const btnPl = document.getElementById('btn-pl');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'pl') {
+                btnPl.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnEn.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            } else {
+                btnEn.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnPl.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            if (window.renderCommentsGlobal) {
+                window.renderCommentsGlobal();
+            }
+        };
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
 
     <!-- SKRYPT KOMENTARZY I ODPOWIEDZI (Firestore + localStorage fallback) -->
     <script type="module">
@@ -299,7 +452,6 @@
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { initializeFirestore, collection, addDoc, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Unikalny identyfikator tego artykułu
         const articleId = 'architektura-pamieci';
         const storageKey = `ra_comments_${articleId}`;
         const collectionName = `comments_${articleId}`;
@@ -319,11 +471,13 @@
         function renderComments() {
             const list = document.getElementById('comments-list');
             if (!list) return;
+            const currentLang = document.documentElement.lang || 'pl';
+            const t = translations[currentLang] || translations.pl;
 
             if (commentsState.length === 0) {
                 list.innerHTML = `
                     <p class="text-sm font-light italic text-graphite/70 border-l border-travertine pl-4">
-                        Brak komentarzy. Bądź pierwszą osobą, która podzieli się refleksją.
+                        ${t.com_empty}
                     </p>
                 `;
                 return;
@@ -358,7 +512,7 @@
                                 ${escapeHTML(com.date)}
                             </span>
                             <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
-                                Odpowiedz
+                                ${t.com_reply_btn}
                             </button>
                         </div>
                     </div>
@@ -370,14 +524,14 @@
 
                     <!-- Rozwijany formularz odpowiedzi pod komentarzem -->
                     <form id="comment-reply-form-${comKey}" onsubmit="submitCommentReply(event, '${comKey}', ${index})" class="hidden mt-5 pt-4 border-t border-travertine space-y-3">
-                        <input type="text" name="replyAuthor" required placeholder="Twój podpis (np. Kancelaria requiem.aeternam lub Anna M.)" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm">
-                        <textarea name="replyText" rows="2" required placeholder="Treść odpowiedzi..." class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                        <input type="text" name="replyAuthor" required placeholder="${t.com_reply_author_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                        <textarea name="replyText" rows="2" required placeholder="${t.com_reply_text_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
                         <div class="flex justify-end gap-3">
                             <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-graphite hover:text-charcoal px-3 py-1.5 cursor-pointer">
-                                Anuluj
+                                ${t.btn_cancel}
                             </button>
                             <button type="submit" class="bg-charcoal text-alabaster text-[11px] uppercase tracking-widestCustom px-5 py-2 rounded-sm hover:bg-brass transition-colors cursor-pointer">
-                                Wyślij odpowiedź
+                                ${t.com_reply_submit}
                             </button>
                         </div>
                     </form>
@@ -385,6 +539,8 @@
             `;
             }).join('');
         }
+
+        window.renderCommentsGlobal = renderComments;
 
         window.toggleCommentReplyForm = function(comKey) {
             const form = document.getElementById(`comment-reply-form-${comKey}`);
@@ -525,21 +681,6 @@
         });
 
         initStorage();
-    </script>
-
-    <script>
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-        }
     </script>
     
 </body>
