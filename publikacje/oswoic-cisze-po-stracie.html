@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oswoić ciszę po stracie | requiem.aeternam</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond oraz Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Konfiguracja Tailwind spójna ze stroną główną -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F7F5F0',
+                        travertine: '#EAE5DC',
+                        charcoal: '#232220',
+                        graphite: '#4A4843',
+                        brass: '#9E896A',
+                        brassLight: '#B8A588',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widestCustom: '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #232220;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #9E896A;
+            transition: width 0.35s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="selection:bg-brass/20 selection:text-charcoal overflow-x-hidden">
+
+    <!-- 0. SUBTELNY PASEK INFORMACYJNY -->
+    <div class="bg-charcoal text-alabaster/90 text-[11px] sm:text-xs tracking-wide py-2.5 px-4 text-center border-b border-brass/30 relative z-50">
+        <p data-i18n="disclaimer_text">
+            Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej / Design Thinking. Marka requiem.aeternam jest konceptem edukacyjnym.
+        </p>
+    </div>
+
+    <!-- 1. MINIMALISTYCZNA NAWIGACJA -->
+    <header id="navbar" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 bg-alabaster/95 backdrop-blur-md border-b border-travertine">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 h-20 sm:h-24 flex items-center justify-between">
+            
+            <!-- Logo marki -->
+            <a href="../index.html" class="flex items-center hover:opacity-80 transition-opacity shrink-0">
+                <img src="../logo.png" alt="requiem.aeternam" class="h-16 sm:h-20 w-auto object-contain">
+            </a>
+
+            <!-- Linki nawigacyjne (Desktop) -->
+            <nav class="hidden xl:flex items-center space-x-7 whitespace-nowrap text-xs uppercase tracking-widestCustom text-graphite">
+                <a href="../index.html#filozofia" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="nav-link text-charcoal transition-colors" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_contact">Poufny kontakt</a>
+            </nav>
+
+            <!-- Przełącznik języka PL / EN oraz przycisk menu mobilnego -->
+            <div class="flex items-center space-x-5 shrink-0">
+                <div class="flex items-center text-xs tracking-widestCustom border border-travertine rounded-full px-3 py-1.5 bg-alabaster">
+                    <button id="btn-pl" onclick="setLanguage('pl')" class="font-medium text-charcoal transition-colors px-1.5 cursor-pointer">PL</button>
+                    <span class="text-brass/50">|</span>
+                    <button id="btn-en" onclick="setLanguage('en')" class="font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer">EN</button>
+                </div>
+
+                <!-- Przycisk menu mobilnego -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="xl:hidden p-2 text-charcoal focus:outline-none">
+                    <svg class="w-6 h-6 stroke-[1.25]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Rozwijane menu mobilne -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-alabaster border-b border-travertine px-6 py-8">
+            <nav class="flex flex-col space-y-5 text-xs uppercase tracking-widestCustom text-graphite text-center">
+                <a href="../index.html#filozofia" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="mobile-link py-2 text-brass font-medium" data-i18n="nav_contact">Poufny kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. ROZCIĄGNIĘTE ZDJĘCIE OKŁADKOWE U GÓRY -->
+    <div class="w-full h-[45vh] sm:h-[60vh] lg:h-[68vh] overflow-hidden bg-travertine border-b border-travertine">
+        <img 
+            src="../upadly.png" 
+            alt="Oswoić ciszę po stracie – Czym jest żałoba i jak przejść przez nią z łagodnością"
+            class="w-full h-full object-cover object-center"
+        >
+    </div>
+
+    <!-- 3. TREŚĆ PUBLIKACJI -->
+    <article class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 border-b border-travertine">
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- Metadane nad nagłówkiem -->
+            <div class="flex items-center gap-4 text-xs uppercase tracking-widestCustom text-brass mb-6">
+                <span data-i18n="art_tag">Psychologia Żałoby</span>
+                <span class="text-travertine">•</span>
+                <span class="text-graphite/70">@requiem.aeternam</span>
+            </div>
+
+            <!-- Główny tytuł artykułu -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.2rem] font-normal leading-[1.18] text-charcoal mb-8" data-i18n="art_title">
+                Oswoić ciszę po stracie. Czym jest żałoba i jak przejść przez nią z łagodnością wobec siebie?
+            </h1>
+
+            <!-- Dekoracyjna linia -->
+            <div class="w-16 h-[1px] bg-brass mb-10"></div>
+
+            <!-- Wstęp / Lead -->
+            <p class="font-serif italic text-xl sm:text-2xl text-charcoal/90 leading-relaxed mb-12" data-i18n="art_lead">
+                Śmierć bliskiej osoby zatrzymuje czas. Nagle codzienność, która dotąd wydawała się przewidywalna i bezpieczna, traci swój znany rytm. W obliczu straty naturalnie szukamy odpowiedzi na pytanie, jak sobie poradzić z bólem, który wydaje się nie mieć końca. Zrozumienie mechanizmów psychologicznych żałoby nie odbiera cierpienia, ale przynosi coś niezwykle cennego – poczucie, że to, co czujemy, jest naturalną odpowiedzią na miłość i przywiązanie.
+            </p>
+
+            <!-- Właściwa treść artykułu -->
+            <div class="space-y-8 text-base sm:text-lg font-light leading-relaxed text-graphite">
+                <p data-i18n="art_p1">
+                    Współczesna psychologia odchodzi od traktowania żałoby jako choroby, którą trzeba jak najszybciej „wyleczyć”. Postrzega ją raczej jako proces adaptacji do nowej rzeczywistości – wymagający czasu, przestrzeni i ogromnej wyrozumiałości wobec samego siebie.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_1">
+                    Pięć etapów żałoby – mapa, nie sztywny schemat
+                </h2>
+
+                <p data-i18n="art_p2">
+                    Najbardziej znaną próbą opisania doświadczenia straty jest model stworzony przez psychiatrę Elisabeth Kübler-Ross, wyróżniający pięć emocjonalnych etapów żałoby:
+                </p>
+
+                <ul class="space-y-5 border-l border-brass pl-6 sm:pl-8 py-2 my-6">
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li1_1_bold">Zaprzeczenie</strong>
+                        <span data-i18n="art_li1_1_text"> – pierwszy, ochronny mechanizm psychiki. Pozwala dawkować ból, który w jednej chwili byłby niemożliwy do udźwignięcia. Towarzyszy mu poczucie nierealności i niedowierzania.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li1_2_bold">Gniew</strong>
+                        <span data-i18n="art_li1_2_text"> – pojawia się, gdy opada pierwsze odrętwienie. Może być skierowany wobec losu, lekarzy, innych ludzi, samego Zmarłego, a nawet wobec siebie. Jest wyrazem bezsilności wobec czegoś, na co nie mieliśmy wpływu.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li1_3_bold">Targowanie się</strong>
+                        <span data-i18n="art_li1_3_text"> – próba odzyskania kontroli poprzez myśli typu „gdybym tylko…”, „co by było, gdyby…”. To naturalny etap poszukiwania sensu i analizowania przeszłości.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li1_4_bold">Smutek (depresja reaktywna)</strong>
+                        <span data-i18n="art_li1_4_text"> – moment głębokiej konfrontacji z nieodwracalnością straty. Często towarzyszy mu wycofanie, zmęczenie, brak energii i potrzeba ciszy. To nie oznaka słabości, lecz dowód na to, jak ważna była relacja.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li1_5_bold">Akceptacja</strong>
+                        <span data-i18n="art_li1_5_text"> – nie oznacza zapomnienia ani powrotu do stanu sprzed straty. To cicha zgoda na nową rzeczywistość – moment, w którym wspomnienia przestają wyłącznie ranić, a zaczynają przynosić również wdzięczność i spokój.</span>
+                    </li>
+                </ul>
+
+                <p data-i18n="art_p3">
+                    Warto pamiętać, że żałoba nie przebiega liniowo. Te etapy nie są punktami na liście do odhaczenia – mogą się przeplatać, wracać falami w rocznice, święta czy przy okazji zwykłych, codziennych bodźców. Każdy człowiek przeżywa stratę w swoim własnym tempie i na swój własny sposób.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_2">
+                    Współczesne spojrzenie: kontynuowanie więzi
+                </h2>
+
+                <p data-i18n="art_p4">
+                    Współcześni terapeuci podkreślają dziś jeszcze jeden istotny aspekt: zdrowa żałoba nie polega na zerwaniu relacji ze Zmarłym, lecz na zmianie jej formy. Zamiast „żegnać się na zawsze”, uczymy się budować wewnętrzną przestrzeń pamięci – taką, w której wartości, wspomnienia i miłość bliskiej osoby towarzyszą nam w dalszym życiu, nie blokując jednocześnie zdolności do odczuwania radości.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_3">
+                    Łagodność wobec siebie w czasie próby
+                </h2>
+
+                <p data-i18n="art_p5">
+                    W naszej pracy od lat towarzyszymy rodzinom w najtrudniejszych chwilach i wiemy, jak często osoby w żałobie wymagają od siebie zbyt wiele – chcą szybko wrócić do obowiązków, nie okazywać słabości, „być silnymi” dla innych.
+                </p>
+
+                <p data-i18n="art_p6">
+                    Tymczasem tym, czego w tym okresie potrzeba najbardziej, jest łagodność. Pozwolenie sobie na gorszy dzień, na łzy, ale też na chwilę uśmiechu bez poczucia winy. Ważne jest również, by nie zostawać z tym doświadczeniem w całkowitej izolacji – rozmowa z kimś bliskim, wsparcie grupy lub spotkanie z psychologiem potrafią stać się bezpiecznym oparciem, gdy własnych sił zaczyna brakować.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_4">
+                    Przestrzeń na przeżywanie emocji
+                </h2>
+
+                <p data-i18n="art_p7">
+                    Organizacja ceremonii pogrzebowej to zaledwie pierwszy krok na drodze żałoby, ale ma on ogromne znaczenie psychologiczne. Dobrze, spokojnie przeżyty rytuał pożegnania pomaga domknąć pewien rozdział i daje poczucie, że oddaliśmy bliskiej osobie należny szacunek.
+                </p>
+
+                <p data-i18n="art_p8">
+                    Dlatego w naszym domu pogrzebowym tak wielką wagę przykładamy do spokoju, dyskrecji i zdjęcia z Państwa barków ciężaru spraw organizacyjnych. Wierzymy, że przejmując kwestie formalne z najwyższą starannością i pełną transparentnością, tworzymy dla Państwa bezpieczną przestrzeń – wolną od pośpiechu, w której jedynym zadaniem pozostaje bycie razem i godne przeżycie chwili pożegnania.
+                </p>
+            </div>
+
+            <!-- Dolna nawigacja artykułu -->
+            <div class="mt-20 pt-10 border-t border-travertine flex flex-col sm:flex-row items-center justify-between gap-6">
+                <a href="../index.html#publikacje" class="inline-flex items-center gap-3 text-xs uppercase tracking-widestCustom text-charcoal hover:text-brass transition-colors">
+                    <span>←</span>
+                    <span data-i18n="art_back">Powrót do wszystkich publikacji</span>
+                </a>
+                <a href="../index.html#kontakt" class="inline-block bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500" data-i18n="art_cta">
+                    Umów poufną rozmowę
+                </a>
+            </div>
+
+        </div>
+    </article>
+
+    <!-- 4. SEKCJA KOMENTARZY POD PUBLIKACJĄ -->
+    <section id="komentarze" class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-travertine/20 border-b border-travertine">
+        <div class="max-w-3xl mx-auto">
+            
+            <div class="mb-12">
+                <p class="text-xs uppercase tracking-widestCustom text-brass mb-3" data-i18n="com_eyebrow">
+                    Dyskusja i Refleksje
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal mb-3" data-i18n="com_title">
+                    Komentarze do publikacji
+                </h2>
+                <p class="text-sm font-light text-graphite" data-i18n="com_desc">
+                    Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.
+                </p>
+            </div>
+
+            <!-- Lista komentarzy -->
+            <div id="comments-list" class="space-y-6 mb-14">
+                <!-- Komentarze renderowane dynamicznie -->
+            </div>
+
+            <!-- Formularz dodawania komentarza -->
+            <div class="bg-alabaster border border-travertine p-8 sm:p-10 rounded-sm">
+                <h3 class="font-serif text-2xl text-charcoal mb-6" data-i18n="com_form_title">
+                    Dodaj komentarz
+                </h3>
+
+                <form id="comment-form" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_author">
+                            Imię, inicjały lub podpis
+                        </label>
+                        <input type="text" id="comment-author" required data-i18n-ph="com_ph_author" placeholder="np. Anna M." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_text">
+                            Treść komentarza
+                        </label>
+                        <textarea id="comment-text" rows="4" required data-i18n-ph="com_ph_text" placeholder="Napisz swój komentarz..." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-[11px] font-light text-graphite/70 italic" data-i18n="com_storage_status">
+                            Zapis trwały aktywny
+                        </span>
+                        <button type="submit" class="bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500 cursor-pointer" data-i18n="com_submit">
+                            Opublikuj komentarz
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Komunikat po dodaniu komentarza -->
+                <div id="comment-toast" class="hidden mt-6 p-4 bg-travertine/40 border border-brass/60 text-xs text-charcoal rounded-sm" data-i18n="com_toast">
+                    Dziękujemy. Twój komentarz został opublikowany.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PIECZĘĆ MARKI PRZED STOPKĄ -->
+    <div class="py-16 sm:py-24 px-6 bg-alabaster flex justify-center">
+        <a href="../index.html" class="inline-block hover:opacity-80 transition-opacity">
+            <img src="../logo.png" alt="requiem.aeternam" class="h-28 sm:h-36 lg:h-40 w-auto object-contain">
+        </a>
+    </div>
+
+    <!-- STOPKA (FOOTER) -->
+    <footer class="bg-charcoal text-alabaster/80 py-16 px-6 sm:px-10 lg:px-16">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <span class="font-serif text-2xl tracking-wide text-alabaster block mb-1">requiem.aeternam</span>
+                <span class="text-xs font-light tracking-wider text-alabaster/60" data-i18n="footer_tagline">
+                    Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja
+                </span>
+            </div>
+            <div class="text-xs font-light text-alabaster/60 text-center sm:text-right">
+                <p data-i18n="footer_copy">&copy; 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).</p>
+                <p class="mt-1" data-i18n="footer_nda">Polityka prywatności i poufności (NDA)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SŁOWNIK TŁUMACZEŃ PL / EN ORAZ NAWIGACJA -->
+    <script>
+        const translations = {
+            pl: {
+                disclaimer_text: "Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej / Design Thinking. Marka requiem.aeternam jest konceptem edukacyjnym.",
+                nav_philosophy: "Pełnomocnictwo",
+                nav_scope: "Zakres opieki",
+                nav_publications: "Publikacje",
+                nav_reviews: "Opinie",
+                nav_faq: "FAQ",
+                nav_contact: "Poufny kontakt",
+                art_tag: "Psychologia Żałoby",
+                art_title: "Oswoić ciszę po stracie. Czym jest żałoba i jak przejść przez nią z łagodnością wobec siebie?",
+                art_lead: "Śmierć bliskiej osoby zatrzymuje czas. Nagle codzienność, która dotąd wydawała się przewidywalna i bezpieczna, traci swój znany rytm. W obliczu straty naturalnie szukamy odpowiedzi na pytanie, jak sobie poradzić z bólem, który wydaje się nie mieć końca. Zrozumienie mechanizmów psychologicznych żałoby nie odbiera cierpienia, ale przynosi coś niezwykle cennego – poczucie, że to, co czujemy, jest naturalną odpowiedzią na miłość i przywiązanie.",
+                art_p1: "Współczesna psychologia odchodzi od traktowania żałoby jako choroby, którą trzeba jak najszybciej „wyleczyć”. Postrzega ją raczej jako proces adaptacji do nowej rzeczywistości – wymagający czasu, przestrzeni i ogromnej wyrozumiałości wobec samego siebie.",
+                art_h2_1: "Pięć etapów żałoby – mapa, nie sztywny schemat",
+                art_p2: "Najbardziej znaną próbą opisania doświadczenia straty jest model stworzony przez psychiatrę Elisabeth Kübler-Ross, wyróżniający pięć emocjonalnych etapów żałoby:",
+                art_li1_1_bold: "Zaprzeczenie",
+                art_li1_1_text: " – pierwszy, ochronny mechanizm psychiki. Pozwala dawkować ból, który w jednej chwili byłby niemożliwy do udźwignięcia. Towarzyszy mu poczucie nierealności i niedowierzania.",
+                art_li1_2_bold: "Gniew",
+                art_li1_2_text: " – pojawia się, gdy opada pierwsze odrętwienie. Może być skierowany wobec losu, lekarzy, innych ludzi, samego Zmarłego, a nawet wobec siebie. Jest wyrazem bezsilności wobec czegoś, na co nie mieliśmy wpływu.",
+                art_li1_3_bold: "Targowanie się",
+                art_li1_3_text: " – próba odzyskania kontroli poprzez myśli typu „gdybym tylko…”, „co by było, gdyby…”. To naturalny etap poszukiwania sensu i analizowania przeszłości.",
+                art_li1_4_bold: "Smutek (depresja reaktywna)",
+                art_li1_4_text: " – moment głębokiej konfrontacji z nieodwracalnością straty. Często towarzyszy mu wycofanie, zmęczenie, brak energii i potrzeba ciszy. To nie oznaka słabości, lecz dowód na to, jak ważna była relacja.",
+                art_li1_5_bold: "Akceptacja",
+                art_li1_5_text: " – nie oznacza zapomnienia ani powrotu do stanu sprzed straty. To cicha zgoda na nową rzeczywistość – moment, w którym wspomnienia przestają wyłącznie ranić, a zaczynają przynosić również wdzięczność i spokój.",
+                art_p3: "Warto pamiętać, że żałoba nie przebiega liniowo. Te etapy nie są punktami na liście do odhaczenia – mogą się przeplatać, wracać falami w rocznice, święta czy przy okazji zwykłych, codziennych bodźców. Każdy człowiek przeżywa stratę w swoim własnym tempie i na swój własny sposób.",
+                art_h2_2: "Współczesne spojrzenie: kontynuowanie więzi",
+                art_p4: "Współcześni terapeuci podkreślają dziś jeszcze jeden istotny aspekt: zdrowa żałoba nie polega na zerwaniu relacji ze Zmarłym, lecz na zmianie jej formy. Zamiast „żegnać się na zawsze”, uczymy się budować wewnętrzną przestrzeń pamięci – taką, w której wartości, wspomnienia i miłość bliskiej osoby towarzyszą nam w dalszym życiu, nie blokując jednocześnie zdolności do odczuwania radości.",
+                art_h2_3: "Łagodność wobec siebie w czasie próby",
+                art_p5: "W naszej pracy od lat towarzyszymy rodzinom w najtrudniejszych chwilach i wiemy, jak często osoby w żałobie wymagają od siebie zbyt wiele – chcą szybko wrócić do obowiązków, nie okazywać słabości, „być silnymi” dla innych.",
+                art_p6: "Tymczasem tym, czego w tym okresie potrzeba najbardziej, jest łagodność. Pozwolenie sobie na gorszy dzień, na łzy, ale też na chwilę uśmiechu bez poczucia winy. Ważne jest również, by nie zostawać z tym doświadczeniem w całkowitej izolacji – rozmowa z kimś bliskim, wsparcie grupy lub spotkanie z psychologiem potrafią stać się bezpiecznym oparciem, gdy własnych sił zaczyna brakować.",
+                art_h2_4: "Przestrzeń na przeżywanie emocji",
+                art_p7: "Organizacja ceremonii pogrzebowej to zaledwie pierwszy krok na drodze żałoby, ale ma on ogromne znaczenie psychologiczne. Dobrze, spokojnie przeżyty rytuał pożegnania pomaga domknąć pewien rozdział i daje poczucie, że oddaliśmy bliskiej osobie należny szacunek.",
+                art_p8: "Dlatego w naszym domu pogrzebowym tak wielką wagę przykładamy do spokoju, dyskrecji i zdjęcia z Państwa barków ciężaru spraw organizacyjnych. Wierzymy, że przejmując kwestie formalne z najwyższą starannością i pełną transparentnością, tworzymy dla Państwa bezpieczną przestrzeń – wolną od pośpiechu, w której jedynym zadaniem pozostaje bycie razem i godne przeżycie chwili pożegnania.",
+                art_back: "Powrót do wszystkich publikacji",
+                art_cta: "Umów poufną rozmowę",
+                com_eyebrow: "Dyskusja i Refleksje",
+                com_title: "Komentarze do publikacji",
+                com_desc: "Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.",
+                com_empty: "Brak komentarzy. Bądź pierwszą osobą, która podzieli się refleksją.",
+                com_form_title: "Dodaj komentarz",
+                com_label_author: "Imię, inicjały lub podpis",
+                com_ph_author: "np. Anna M.",
+                com_label_text: "Treść komentarza",
+                com_ph_text: "Napisz swój komentarz...",
+                com_storage_status: "Zapis trwały aktywny",
+                com_submit: "Opublikuj komentarz",
+                com_toast: "Dziękujemy. Twój komentarz został opublikowany.",
+                com_reply_btn: "Odpowiedz",
+                com_reply_author_ph: "Twój podpis (np. Kancelaria requiem.aeternam lub Anna M.)",
+                com_reply_text_ph: "Treść odpowiedzi...",
+                com_reply_submit: "Wyślij odpowiedź",
+                btn_cancel: "Anuluj",
+                footer_tagline: "Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja",
+                footer_copy: "© 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).",
+                footer_nda: "Polityka prywatności i poufności (NDA)"
+            },
+            en: {
+                disclaimer_text: "Student academic project created for Applied Social Psychology / Design Thinking coursework. The brand requiem.aeternam is an educational concept.",
+                nav_philosophy: "Representation",
+                nav_scope: "Care",
+                nav_publications: "Journal",
+                nav_reviews: "Testimonials",
+                nav_faq: "FAQ",
+                nav_contact: "Contact",
+                art_tag: "Psychology of Grief",
+                art_title: "Taming the Silence After Loss: What Grief Is and How to Walk Through It With Gentleness",
+                art_lead: "The death of a loved one brings time to a standstill. Suddenly, everyday life — which once felt predictable and secure — loses its familiar rhythm. In the face of loss, we naturally search for answers on how to bear a pain that feels endless. Understanding the psychological mechanisms of grief does not erase sorrow, yet it offers something deeply reassuring: the knowledge that what we feel is a natural response to love and attachment.",
+                art_p1: "Contemporary psychology has moved away from viewing grief as an illness to be 'cured' as quickly as possible. Instead, it recognizes bereavement as a gradual process of adapting to a changed reality — one requiring time, space, and profound self-compassion.",
+                art_h2_1: "The Five Stages of Grief – A Map, Not a Rigid Script",
+                art_p2: "The best-known framework describing the experience of loss is the model introduced by psychiatrist Elisabeth Kübler-Ross, outlining five emotional stages of grief:",
+                art_li1_1_bold: "Denial",
+                art_li1_1_text: " — the psyche's initial protective mechanism, allowing us to pace pain that would otherwise be overwhelming all at once. It is accompanied by a sense of unreality and disbelief.",
+                art_li1_2_bold: "Anger",
+                art_li1_2_text: " — emerges as the first numbness fades. It may be directed toward fate, physicians, others, the Deceased, or even oneself — an expression of helplessness before something beyond our control.",
+                art_li1_3_bold: "Bargaining",
+                art_li1_3_text: " — an attempt to reclaim control through 'if only…' and 'what if…' reflections, representing a natural search for meaning and re-examination of the past.",
+                art_li1_4_bold: "Sadness (reactive depression)",
+                art_li1_4_text: " — a moment of deep confrontation with the irreversibility of loss, often marked by withdrawal, fatigue, low energy, and a need for stillness. Not a sign of weakness, but testimony to how deeply the bond mattered.",
+                art_li1_5_bold: "Acceptance",
+                art_li1_5_text: " — neither forgetting nor returning to life as it was before. It is a quiet consent to a new reality — the moment when memories cease only to wound and begin bringing gratitude and peace as well.",
+                art_p3: "It is worth remembering that grief never unfolds linearly. These stages are not checkboxes to cross off — they overlap and return in waves on anniversaries, holidays, or through ordinary daily reminders. Every person experiences loss in their own time and in their own way.",
+                art_h2_2: "A Contemporary Perspective: Continuing Bonds",
+                art_p4: "Modern bereavement therapists emphasize another vital truth: healthy grieving does not require severing ties with the Deceased, but transforming the relationship. Rather than 'saying goodbye forever,' we learn to cultivate an inner sanctuary of memory — one where the values, stories, and love of our loved one accompany us forward without closing off our capacity for joy.",
+                art_h2_3: "Gentleness Toward Yourself in a Time of Trial",
+                art_p5: "Over years of accompanying families through their hardest days, we have seen how often grieving individuals demand far too much of themselves — rushing back to duties, hiding vulnerability, and trying to 'stay strong' for everyone else.",
+                art_p6: "Yet what is needed most during this season is gentleness: giving yourself permission for heavy days and tears, as well as moments of quiet warmth without guilt. Equally important is not remaining in complete isolation — speaking with someone close, joining a support circle, or meeting a psychologist can offer steady ground when your own strength runs low.",
+                art_h2_4: "Space to Experience Emotion",
+                art_p7: "Arranging a funeral ceremony is only the first step along the path of grief, yet it carries profound psychological weight. A calm, unhurried farewell ritual helps bring closure to a chapter and affirms that we have honored our loved one with true dignity.",
+                art_p8: "That is why our representation office places such deep emphasis on stillness, discretion, and lifting organizational burdens from your shoulders. By handling formalities with meticulous care and full transparency, we hold a safe, unhurried space where your sole task is being together and honoring the moment of farewell.",
+                art_back: "Back to all publications",
+                art_cta: "Request a confidential consultation",
+                com_eyebrow: "Discussion & Reflections",
+                com_title: "Article Comments",
+                com_desc: "Share your reflection on this essay. Your comment will appear below.",
+                com_empty: "No comments yet. Be the first to share a reflection.",
+                com_form_title: "Leave a Comment",
+                com_label_author: "Name, initials, or signature",
+                com_ph_author: "e.g., Anna M.",
+                com_label_text: "Your comment",
+                com_ph_text: "Write your comment...",
+                com_storage_status: "Persistent storage active",
+                com_submit: "Publish Comment",
+                com_toast: "Thank you. Your comment has been published.",
+                com_reply_btn: "Reply",
+                com_reply_author_ph: "Your signature (e.g., requiem.aeternam Office or Anna M.)",
+                com_reply_text_ph: "Your reply...",
+                com_reply_submit: "Post Reply",
+                btn_cancel: "Cancel",
+                footer_tagline: "Bespoke Funeral Representation • Peace, Discretion, Perfection",
+                footer_copy: "© 2026 requiem.aeternam — Student academic project (Applied Social Psychology / Design Thinking).",
+                footer_nda: "Privacy & Confidentiality Policy (NDA)"
+            }
+        };
+
+        window.setLanguage = function(lang) {
+            document.documentElement.lang = lang;
+            document.title = lang === 'en'
+                ? 'Taming the Silence After Loss | requiem.aeternam'
+                : 'Oswoić ciszę po stracie | requiem.aeternam';
+
+            const btnPl = document.getElementById('btn-pl');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'pl') {
+                btnPl.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnEn.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            } else {
+                btnEn.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnPl.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            if (window.renderCommentsGlobal) {
+                window.renderCommentsGlobal();
+            }
+        };
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+
+    <!-- SKRYPT KOMENTARZY I ODPOWIEDZI (Firestore + localStorage fallback) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeFirestore, collection, addDoc, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const articleId = 'oswoic-cisze-po-stracie';
+        const storageKey = `ra_comments_${articleId}`;
+        const collectionName = `comments_${articleId}`;
+
+        let commentsState = [];
+        let useFirestore = false;
+        let db = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'requiem-aeternam-app';
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatEntryDate(item, lang) {
+            if (item && item.createdAt) {
+                const locale = lang === 'en' ? 'en-US' : 'pl-PL';
+                return new Date(item.createdAt).toLocaleDateString(locale, {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            return item && item.date ? item.date : '';
+        }
+
+        function renderComments() {
+            const list = document.getElementById('comments-list');
+            if (!list) return;
+            const currentLang = document.documentElement.lang || 'pl';
+            const t = translations[currentLang] || translations.pl;
+
+            if (commentsState.length === 0) {
+                list.innerHTML = `
+                    <p class="text-sm font-light italic text-graphite/70 border-l border-travertine pl-4">
+                        ${t.com_empty}
+                    </p>
+                `;
+                return;
+            }
+
+            list.innerHTML = commentsState.map((com, index) => {
+                const comKey = com.id || `local-${index}`;
+                const replies = Array.isArray(com.replies) ? com.replies : [];
+
+                const repliesHTML = replies.length > 0 ? `
+                    <div class="mt-5 pt-4 border-t border-travertine/70 space-y-3 pl-4 border-l-2 border-brass/50">
+                        ${replies.map(rep => `
+                            <div class="bg-travertine/20 p-4 rounded-sm">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-[11px] uppercase tracking-widestCustom text-brass font-medium">${escapeHTML(rep.author)}</span>
+                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(formatEntryDate(rep, currentLang))}</span>
+                                </div>
+                                <p class="text-sm font-light text-charcoal leading-relaxed whitespace-pre-line">${escapeHTML(rep.text)}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                <div class="bg-alabaster border border-travertine p-6 sm:p-8 rounded-sm transition-colors duration-500 hover:border-brass/50">
+                    <div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-travertine/70">
+                        <span class="text-xs uppercase tracking-widestCustom text-charcoal font-medium">
+                            ${escapeHTML(com.author)}
+                        </span>
+                        <div class="flex items-center gap-4 shrink-0">
+                            <span class="text-[11px] font-light text-graphite/60">
+                                ${escapeHTML(formatEntryDate(com, currentLang))}
+                            </span>
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
+                                ${t.com_reply_btn}
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base font-light leading-relaxed text-graphite whitespace-pre-line">
+                        ${escapeHTML(com.text)}
+                    </p>
+
+                    ${repliesHTML}
+
+                    <!-- Rozwijany formularz odpowiedzi pod komentarzem -->
+                    <form id="comment-reply-form-${comKey}" onsubmit="submitCommentReply(event, '${comKey}', ${index})" class="hidden mt-5 pt-4 border-t border-travertine space-y-3">
+                        <input type="text" name="replyAuthor" required placeholder="${t.com_reply_author_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                        <textarea name="replyText" rows="2" required placeholder="${t.com_reply_text_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                        <div class="flex justify-end gap-3">
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-graphite hover:text-charcoal px-3 py-1.5 cursor-pointer">
+                                ${t.btn_cancel}
+                            </button>
+                            <button type="submit" class="bg-charcoal text-alabaster text-[11px] uppercase tracking-widestCustom px-5 py-2 rounded-sm hover:bg-brass transition-colors cursor-pointer">
+                                ${t.com_reply_submit}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            }).join('');
+        }
+
+        window.renderCommentsGlobal = renderComments;
+
+        window.toggleCommentReplyForm = function(comKey) {
+            const form = document.getElementById(`comment-reply-form-${comKey}`);
+            if (form) form.classList.toggle('hidden');
+        };
+
+        window.submitCommentReply = async function(e, comKey, index) {
+            e.preventDefault();
+            const form = e.target;
+            const author = form.replyAuthor.value.trim();
+            const text = form.replyText.value.trim();
+            if (!author || !text) return;
+
+            const newReply = {
+                author,
+                text,
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            const targetComment = commentsState[index];
+            const updatedReplies = [...(Array.isArray(targetComment.replies) ? targetComment.replies : []), newReply];
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser && targetComment.id) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionName, targetComment.id);
+                    await updateDoc(docRef, { replies: updatedReplies });
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu odpowiedzi w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                commentsState[index].replies = updatedReplies;
+                const savedComments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                if (savedComments[index]) {
+                    savedComments[index].replies = updatedReplies;
+                    localStorage.setItem(storageKey, JSON.stringify(savedComments));
+                }
+                renderComments();
+            }
+        };
+
+        function loadFromLocalStorage() {
+            try {
+                commentsState = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            } catch (e) {
+                commentsState = [];
+            }
+            renderComments();
+        }
+
+        async function initStorage() {
+            renderComments();
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyD4wmDbYRbC_L3sxhbJtsLTdTFPvlTrM5E",
+                authDomain: "zaklad-pogrzebowy.firebaseapp.com",
+                databaseURL: "https://zaklad-pogrzebowy-default-rtdb.europe-west1.firebasedatabase.app",
+                projectId: "zaklad-pogrzebowy",
+                storageBucket: "zaklad-pogrzebowy.firebasestorage.app",
+                messagingSenderId: "304755106748",
+                appId: "1:304755106748:web:31567f501b964c036601b9",
+                measurementId: "G-CCCPER6KML"
+            };
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = initializeFirestore(app, {
+                    experimentalForceLongPolling: true
+                });
+
+                await signInAnonymously(auth);
+                currentUser = auth.currentUser;
+
+                if (currentUser) {
+                    useFirestore = true;
+                    const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', collectionName);
+                    onSnapshot(commentsRef, (snapshot) => {
+                        const cloudComments = [];
+                        snapshot.forEach(doc => cloudComments.push({ id: doc.id, ...doc.data() }));
+                        cloudComments.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        commentsState = cloudComments;
+                        renderComments();
+                    }, (err) => {
+                        console.warn("Firestore comments fallback:", err);
+                        loadFromLocalStorage();
+                    });
+                    return;
+                }
+            } catch (err) {
+                console.warn("Błąd połączenia z Firebase, przełączam na tryb lokalny:", err);
+            }
+
+            loadFromLocalStorage();
+        }
+
+        document.getElementById('comment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const author = document.getElementById('comment-author').value.trim();
+            const text = document.getElementById('comment-text').value.trim();
+
+            if (!author || !text) return;
+
+            const newComment = {
+                author,
+                text,
+                replies: [],
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', collectionName), newComment);
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu komentarza w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                const savedComments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                savedComments.unshift(newComment);
+                localStorage.setItem(storageKey, JSON.stringify(savedComments));
+                commentsState = [newComment, ...commentsState];
+                renderComments();
+            }
+
+            e.target.reset();
+            const toast = document.getElementById('comment-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 5000);
+        });
+
+        initStorage();
+    </script>
+    
+</body>
+</html>
