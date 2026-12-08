@@ -388,36 +388,49 @@
     </section>
 
    
-<!-- 5B. SEKCJA PUBLIKACJE -->
-<section id="publikacje" class="py-24 sm:py-36 px-6 sm:px-10 lg:px-16 bg-travertine/20 border-b border-travertine">
+<!-- 5B. SEKCJA PUBLIKACJE (KARUZELA + SPIS PUBLIKACJI) -->
+    <section id="publikacje" class="py-24 sm:py-36 px-6 sm:px-10 lg:px-16 bg-travertine/20 border-b border-travertine">
+        <div class="max-w-6xl mx-auto fade-in-section">
 
-    <div class="max-w-6xl mx-auto fade-in-section">
+            <!-- Nagłówek sekcji + sterowanie karuzelą -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+                <div class="max-w-2xl">
+                    <p class="text-xs uppercase tracking-widestCustom text-brass mb-4" data-i18n="pub_eyebrow">
+                        Publikacje • @requiem.aeternam
+                    </p>
 
-        <div class="max-w-2xl mb-16">
-            <p class="text-xs uppercase tracking-widestCustom text-brass mb-4" data-i18n="pub_eyebrow">
-                Publikacje • @requiem.aeternam
-            </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal leading-tight mb-4" data-i18n="pub_title">
+                        Kultura pożegnania i estetyka ciszy
+                    </h2>
 
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal leading-tight mb-4" data-i18n="pub_title">
-                Kultura pożegnania i estetyka ciszy
-            </h2>
+                    <p class="text-graphite font-light leading-relaxed text-sm sm:text-base" data-i18n="pub_desc">
+                        Nasza przestrzeń komunikacji jest wolna od nekrologów i katalogowych ofert. Dzielimy się refleksją o sztuce godnego pożegnania, architekturze pamięci oraz kulisach naszej pracy pełnomocniczej.
+                    </p>
+                </div>
 
-            <p class="text-graphite font-light leading-relaxed text-sm sm:text-base" data-i18n="pub_desc">
-                Nasza przestrzeń komunikacji jest wolna od nekrologów i katalogowych ofert. Dzielimy się refleksją o sztuce godnego pożegnania, architekturze pamięci oraz kulisach naszej pracy pełnomocniczej.
-            </p>
-        </div>
+                <!-- Przyciski nawigacji karuzeli -->
+                <div class="flex items-center gap-4 shrink-0">
+                    <span id="pub-carousel-indicator" class="text-xs tracking-widestCustom text-graphite/70 mr-2">01 — 04</span>
+                    <button type="button" onclick="scrollPublications(-1)" aria-label="Poprzednia publikacja" class="w-11 h-11 border border-travertine bg-alabaster text-charcoal hover:border-brass hover:text-brass transition-colors flex items-center justify-center rounded-sm cursor-pointer">
+                        ←
+                    </button>
+                    <button type="button" onclick="scrollPublications(1)" aria-label="Następna publikacja" class="w-11 h-11 border border-travertine bg-alabaster text-charcoal hover:border-brass hover:text-brass transition-colors flex items-center justify-center rounded-sm cursor-pointer">
+                        →
+                    </button>
+                </div>
+            </div>
 
-        <!-- Siatka publikacji -->
-        <div id="publications-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- KARUZELA PUBLIKACJI -->
+            <div id="publications-carousel" class="flex gap-8 lg:gap-10 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
-            <!-- PUBLIKACJA 1 -->
+                <!-- PUBLIKACJA 1 -->
                 <a href="publikacje/architektura-pamieci.html"
-                   class="group block cursor-pointer">
+                   class="group block cursor-pointer shrink-0 w-[85%] sm:w-[46%] lg:w-[calc((100%-5rem)/3)] snap-start">
 
                     <div class="overflow-hidden aspect-[4/3] bg-travertine mb-6">
                         <img
                             src="zonkile.png"
-                            alt="Czarno-białe żonkile"
+                            alt="O nas – Requiem Aeternam"
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         >
                     </div>
@@ -443,11 +456,11 @@
 
                 <!-- PUBLIKACJA 2 -->
                 <a href="publikacje/sztuka-cichego-pozegnania.html"
-                   class="group block cursor-pointer">
+                   class="group block cursor-pointer shrink-0 w-[85%] sm:w-[46%] lg:w-[calc((100%-5rem)/3)] snap-start">
 
                     <div class="overflow-hidden aspect-[4/3] bg-travertine mb-6">
                         <img
-                            src="florystyka.png"
+                            src="aniol.png"
                             alt="Sztuka cichego pożegnania – Florystyka pogrzebowa"
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         >
@@ -474,7 +487,7 @@
 
                 <!-- PUBLIKACJA 3 -->
                 <a href="publikacje/cisza-ktora-chroni-pamiec.html"
-                   class="group block cursor-pointer">
+                   class="group block cursor-pointer shrink-0 w-[85%] sm:w-[46%] lg:w-[calc((100%-5rem)/3)] snap-start">
 
                     <div class="overflow-hidden aspect-[4/3] bg-travertine mb-6">
                         <img
@@ -503,10 +516,124 @@
 
                 </a>
 
-        </div>
+                <!-- PUBLIKACJA 4 -->
+                <a href="publikacje/miedzynarodowy-transport-zmarlych.html"
+                   class="group block cursor-pointer shrink-0 w-[85%] sm:w-[46%] lg:w-[calc((100%-5rem)/3)] snap-start">
 
-    </div>
-</section>
+                    <div class="overflow-hidden aspect-[4/3] bg-travertine mb-6">
+                        <img
+                            src="transport.png"
+                            alt="Międzynarodowy transport Zmarłych – profesjonalna opieka"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        >
+                    </div>
+
+                    <p class="text-[10px] uppercase tracking-widestCustom text-brass mb-3" data-i18n="pub_card4_tag">
+                        Opieka Międzynarodowa
+                    </p>
+
+                    <h3 class="font-serif text-2xl text-charcoal leading-snug mb-3 group-hover:text-brass transition-colors duration-300" data-i18n="pub_card4_title">
+                        Międzynarodowy transport Zmarłych – profesjonalna opieka, która przekracza granice
+                    </h3>
+
+                    <p class="text-sm text-graphite font-light leading-relaxed mb-5" data-i18n="pub_card4_excerpt">
+                        Są sytuacje, w których odległość nabiera szczególnego znaczenia. Kiedy śmierć bliskiej osoby następuje poza granicami kraju, rodzina musi zmierzyć się z koniecznością organizacji międzynarodowego transportu Zmarłego...
+                    </p>
+
+                    <span class="inline-flex items-center gap-3 text-[10px] uppercase tracking-widestCustom text-charcoal">
+                        <span data-i18n="pub_card4_read">Czytaj artykuł</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-2">→</span>
+                    </span>
+
+                </a>
+
+            </div>
+
+            <!-- ROZWIJANY SPIS WSZYSTKICH PUBLIKACJI (AKORDEON) -->
+            <div class="mt-16 pt-10 border-t border-travertine">
+                <div class="faq-item">
+                    <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4 py-3 cursor-pointer focus:outline-none group">
+                        <div class="flex flex-wrap items-baseline gap-3">
+                            <span class="text-xs uppercase tracking-widestCustom text-brass group-hover:text-charcoal transition-colors" data-i18n="pub_index_toggle">
+                                Spis wszystkich publikacji
+                            </span>
+                            <span class="text-xs font-light text-graphite/70" data-i18n="pub_index_count">
+                                (4 eseje w archiwum)
+                            </span>
+                        </div>
+                        <span class="faq-icon text-brass text-2xl font-light shrink-0">+</span>
+                    </button>
+
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <div class="pt-6 divide-y divide-travertine border-t border-travertine mt-4">
+                                
+                                <a href="publikacje/architektura-pamieci.html" class="group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-alabaster/60 px-3 -mx-3 transition-colors">
+                                    <div class="flex items-baseline gap-5">
+                                        <span class="font-serif italic text-lg text-brass shrink-0">01</span>
+                                        <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-brass transition-colors" data-i18n="pub_card1_title">
+                                            O nas – Requiem Aeternam
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-4 pl-9 sm:pl-0 shrink-0">
+                                        <span class="text-[10px] uppercase tracking-widestCustom text-graphite/70" data-i18n="pub_idx1_cat">
+                                            Filozofia marki
+                                        </span>
+                                        <span class="text-xs text-charcoal group-hover:translate-x-1.5 transition-transform">→</span>
+                                    </div>
+                                </a>
+
+                                <a href="publikacje/sztuka-cichego-pozegnania.html" class="group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-alabaster/60 px-3 -mx-3 transition-colors">
+                                    <div class="flex items-baseline gap-5">
+                                        <span class="font-serif italic text-lg text-brass shrink-0">02</span>
+                                        <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-brass transition-colors" data-i18n="pub_card2_title">
+                                            Sztuka cichego pożegnania. Florystyka pogrzebowa jako wyraz pamięci i szacunku
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-4 pl-9 sm:pl-0 shrink-0">
+                                        <span class="text-[10px] uppercase tracking-widestCustom text-graphite/70" data-i18n="pub_card2_tag">
+                                            Estetyka i Florystyka
+                                        </span>
+                                        <span class="text-xs text-charcoal group-hover:translate-x-1.5 transition-transform">→</span>
+                                    </div>
+                                </a>
+
+                                <a href="publikacje/cisza-ktora-chroni-pamiec.html" class="group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-alabaster/60 px-3 -mx-3 transition-colors">
+                                    <div class="flex items-baseline gap-5">
+                                        <span class="font-serif italic text-lg text-brass shrink-0">03</span>
+                                        <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-brass transition-colors" data-i18n="pub_card3_title">
+                                            Cisza, która chroni pamięć. O dyskrecji i zaufaniu w chwilach pożegnania
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-4 pl-9 sm:pl-0 shrink-0">
+                                        <span class="text-[10px] uppercase tracking-widestCustom text-graphite/70" data-i18n="pub_card3_tag">
+                                            Dyskrecja i Poufność
+                                        </span>
+                                        <span class="text-xs text-charcoal group-hover:translate-x-1.5 transition-transform">→</span>
+                                    </div>
+                                </a>
+
+                                <a href="publikacje/miedzynarodowy-transport-zmarlych.html" class="group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-alabaster/60 px-3 -mx-3 transition-colors">
+                                    <div class="flex items-baseline gap-5">
+                                        <span class="font-serif italic text-lg text-brass shrink-0">04</span>
+                                        <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-brass transition-colors" data-i18n="pub_card4_title">
+                                            Międzynarodowy transport Zmarłych – profesjonalna opieka, która przekracza granice
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-4 pl-9 sm:pl-0 shrink-0">
+                                        <span class="text-[10px] uppercase tracking-widestCustom text-graphite/70" data-i18n="pub_card4_tag">
+                                            Opieka Międzynarodowa
+                                        </span>
+                                        <span class="text-xs text-charcoal group-hover:translate-x-1.5 transition-transform">→</span>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
 
 
     
@@ -1191,6 +1318,15 @@
                 pub_card2_title: "Sztuka cichego pożegnania. Florystyka pogrzebowa jako wyraz pamięci i szacunku",
                 pub_card2_excerpt: "W chwilach, w których słowa tracą swoją moc, to gesty i detale przejmują rolę przewodników po emocjach. Kwiaty od wieków towarzyszą nam w najważniejszych momentach życia, jednak w obliczu pożegnania nabierają szczególnego wymiaru...",
                 pub_card2_read: "Czytaj artykuł",
+                pub_card4_tag: "Opieka Międzynarodowa",
+                pub_card4_title: "Międzynarodowy transport Zmarłych – profesjonalna opieka, która przekracza granice",
+                pub_card4_excerpt: "Są sytuacje, w których odległość nabiera szczególnego znaczenia. Kiedy śmierć bliskiej osoby następuje poza granicami kraju, rodzina musi zmierzyć się z koniecznością organizacji międzynarodowego transportu Zmarłego...",
+                pub_card4_read: "Czytaj artykuł",
+                pub_index_title: "Spis wszystkich publikacji",
+                pub_index_count: "4 eseje w archiwum",
+                pub_index_toggle: "Spis wszystkich publikacji",
+                pub_index_count: "(4 eseje w archiwum)",
+                pub_idx1_cat: "Filozofia marki",
                 rev_reply_submit: "Wyślij odpowiedź"
             },
             en: {
@@ -1277,6 +1413,8 @@
                 pub_label_body: "Entry Text",
                 btn_cancel: "Cancel",
                 pub_submit: "Publish Entry",
+                pub_index_toggle: "Index of All Publications",
+                pub_index_count: "(4 essays in archive)",
                 rev_eyebrow: "Reviews & Family Voices",
                 rev_title: "Trust built in stillness",
                 rev_desc: "Out of respect for our clients' privacy, we publish only voluntary reflections shared with full anonymity or family initials.",
@@ -1310,6 +1448,13 @@
                 form_name: "Full Name",
                 form_phone: "Telephone Number",
                 form_lang: "Preferred Language",
+                pub_card4_tag: "International Care",
+                pub_card4_title: "International Repatriation – Professional Care That Crosses Borders",
+                pub_card4_excerpt: "There are moments when distance takes on profound significance. When a loved one passes away abroad, a family must confront the necessity of arranging international repatriation...",
+                pub_card4_read: "Read essay",
+                pub_index_title: "Index of All Publications",
+                pub_index_count: "4 essays in archive",
+                pub_idx1_cat: "Brand Philosophy",
                 form_time: "Preferred Time of Contact",
                 opt_now: "Urgent (within 15 minutes)",
                 opt_morning: "Morning (8:00 AM – 12:00 PM)",
@@ -1400,6 +1545,30 @@
         document.querySelectorAll('.fade-in-section').forEach(section => {
             observer.observe(section);
         });
+
+        // Obsługa karuzeli publikacji i aktualizacja licznika slajdów
+        const pubCarousel = document.getElementById('publications-carousel');
+        const pubIndicator = document.getElementById('pub-carousel-indicator');
+
+        window.scrollPublications = function(direction) {
+            if (!pubCarousel) return;
+            const firstCard = pubCarousel.querySelector('a');
+            const step = firstCard ? firstCard.offsetWidth + 40 : 380;
+            pubCarousel.scrollBy({ left: direction * step, behavior: 'smooth' });
+        };
+
+        if (pubCarousel && pubIndicator) {
+            pubCarousel.addEventListener('scroll', () => {
+                const cards = pubCarousel.querySelectorAll('a');
+                const total = cards.length;
+                const firstCard = cards[0];
+                if (!firstCard || total === 0) return;
+                const step = firstCard.offsetWidth + 32;
+                const currentIndex = Math.min(total, Math.max(1, Math.round(pubCarousel.scrollLeft / step) + 1));
+                pubIndicator.textContent = `${String(currentIndex).padStart(2, '0')} — ${String(total).padStart(2, '0')}`;
+            });
+        }
+        
     </script>
 </body>
 </html>
