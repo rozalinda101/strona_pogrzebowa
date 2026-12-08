@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Międzynarodowy transport Zmarłych | requiem.aeternam</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond oraz Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Konfiguracja Tailwind spójna ze stroną główną -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F7F5F0',
+                        travertine: '#EAE5DC',
+                        charcoal: '#232220',
+                        graphite: '#4A4843',
+                        brass: '#9E896A',
+                        brassLight: '#B8A588',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widestCustom: '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #232220;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #9E896A;
+            transition: width 0.35s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="selection:bg-brass/20 selection:text-charcoal overflow-x-hidden">
+
+    <!-- 0. SUBTELNY PASEK INFORMACYJNY -->
+    <div class="bg-charcoal text-alabaster/90 text-[11px] sm:text-xs tracking-wide py-2.5 px-4 text-center border-b border-brass/30 relative z-50">
+        <p data-i18n="disclaimer_text">
+            Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej / Design Thinking. Marka requiem.aeternam jest konceptem edukacyjnym.
+        </p>
+    </div>
+
+    <!-- 1. MINIMALISTYCZNA NAWIGACJA -->
+    <header id="navbar" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 bg-alabaster/95 backdrop-blur-md border-b border-travertine">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 h-20 sm:h-24 flex items-center justify-between">
+            
+            <!-- Logo marki -->
+            <a href="../index.html" class="flex items-center hover:opacity-80 transition-opacity shrink-0">
+                <img src="../logo.png" alt="requiem.aeternam" class="h-16 sm:h-20 w-auto object-contain">
+            </a>
+
+            <!-- Linki nawigacyjne (Desktop) -->
+            <nav class="hidden xl:flex items-center space-x-7 whitespace-nowrap text-xs uppercase tracking-widestCustom text-graphite">
+                <a href="../index.html#filozofia" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="nav-link text-charcoal transition-colors" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="nav-link hover:text-charcoal transition-colors" data-i18n="nav_contact">Poufny kontakt</a>
+            </nav>
+
+            <!-- Przełącznik języka PL / EN oraz przycisk menu mobilnego -->
+            <div class="flex items-center space-x-5 shrink-0">
+                <div class="flex items-center text-xs tracking-widestCustom border border-travertine rounded-full px-3 py-1.5 bg-alabaster">
+                    <button id="btn-pl" onclick="setLanguage('pl')" class="font-medium text-charcoal transition-colors px-1.5 cursor-pointer">PL</button>
+                    <span class="text-brass/50">|</span>
+                    <button id="btn-en" onclick="setLanguage('en')" class="font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer">EN</button>
+                </div>
+
+                <!-- Przycisk menu mobilnego -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="xl:hidden p-2 text-charcoal focus:outline-none">
+                    <svg class="w-6 h-6 stroke-[1.25]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Rozwijane menu mobilne -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-alabaster border-b border-travertine px-6 py-8">
+            <nav class="flex flex-col space-y-5 text-xs uppercase tracking-widestCustom text-graphite text-center">
+                <a href="../index.html#filozofia" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_philosophy">Pełnomocnictwo</a>
+                <a href="../index.html#zakres" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_scope">Zakres opieki</a>
+                <a href="../index.html#publikacje" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_publications">Publikacje</a>
+                <a href="../index.html#opinie" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_reviews">Opinie</a>
+                <a href="../index.html#faq" class="mobile-link py-2 hover:text-charcoal" data-i18n="nav_faq">FAQ</a>
+                <a href="../index.html#kontakt" class="mobile-link py-2 text-brass font-medium" data-i18n="nav_contact">Poufny kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. ROZCIĄGNIĘTE ZDJĘCIE OKŁADKOWE U GÓRY -->
+    <div class="w-full h-[45vh] sm:h-[60vh] lg:h-[68vh] overflow-hidden bg-travertine border-b border-travertine">
+        <img 
+            src="../transport.png" 
+            alt="Międzynarodowy transport Zmarłych – profesjonalna opieka"
+            class="w-full h-full object-cover object-center"
+        >
+    </div>
+
+    <!-- 3. TREŚĆ PUBLIKACJI -->
+    <article class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 border-b border-travertine">
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- Metadane nad nagłówkiem -->
+            <div class="flex items-center gap-4 text-xs uppercase tracking-widestCustom text-brass mb-6">
+                <span data-i18n="art_tag">Opieka Międzynarodowa</span>
+                <span class="text-travertine">•</span>
+                <span class="text-graphite/70">@requiem.aeternam</span>
+            </div>
+
+            <!-- Główny tytuł artykułu -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.2rem] font-normal leading-[1.18] text-charcoal mb-8" data-i18n="art_title">
+                Międzynarodowy transport Zmarłych – profesjonalna opieka, która przekracza granice
+            </h1>
+
+            <!-- Dekoracyjna linia -->
+            <div class="w-16 h-[1px] bg-brass mb-10"></div>
+
+            <!-- Wstęp / Lead -->
+            <p class="font-serif italic text-xl sm:text-2xl text-charcoal/90 leading-relaxed mb-12" data-i18n="art_lead">
+                Są sytuacje, w których odległość nabiera szczególnego znaczenia. Kiedy śmierć bliskiej osoby następuje poza granicami kraju, rodzina musi zmierzyć się nie tylko z bólem straty, ale również z koniecznością organizacji międzynarodowego transportu Zmarłego. To moment, w którym szczególnie ważne stają się spokój, zaufanie i pewność, że każdy szczegół zostanie odpowiednio dopilnowany.
+            </p>
+
+            <!-- Właściwa treść artykułu -->
+            <div class="space-y-8 text-base sm:text-lg font-light leading-relaxed text-graphite">
+                <p data-i18n="art_p1">
+                    W naszym zakładzie pogrzebowym rozumiemy, że profesjonalna pomoc nie polega wyłącznie na organizacji przewozu. To przede wszystkim przejęcie odpowiedzialności za cały proces, uporządkowanie formalności i zapewnienie rodzinie przestrzeni na przeżywanie żałoby.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_1">
+                    Odpowiedzialność, która daje rodzinie spokój
+                </h2>
+
+                <p data-i18n="art_p2">
+                    Międzynarodowy transport Zmarłego wymaga skoordynowania wielu działań, często prowadzonych równolegle w różnych krajach. Kontakt z zagranicznymi instytucjami, organizacja dokumentacji, ustalenie szczegółów przewozu oraz dostosowanie działań do obowiązujących procedur wymagają doświadczenia, dokładności i odpowiedzialności. Dlatego naszym priorytetem jest przejęcie ciężaru organizacyjnego od rodziny.
+                </p>
+
+                <p data-i18n="art_p3">
+                    Zamiast angażować bliskich w dziesiątki telefonów, niejasne procedury i kolejne decyzje, proponujemy uporządkowany sposób współpracy. Przedstawiamy zakres działań, wyjaśniamy kolejne etapy i wspólnie ustalamy plan postępowania.
+                </p>
+
+                <p data-i18n="art_p4">
+                    Naszą rolą jest przewidywać możliwe trudności, przygotowywać rozwiązania i reagować na nieprzewidziane okoliczności. Rodzina nie powinna zastanawiać się, kto zajmie się kolejnym etapem organizacji. Powinna mieć pewność, że ktoś odpowiedzialny czuwa nad całością.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_2">
+                    Perfekcyjność ukryta w szczegółach
+                </h2>
+
+                <p data-i18n="art_p5">
+                    Wierzymy, że najwyższy standard usług nie wymaga rozgłosu. Jego prawdziwą miarą jest jakość, którą można dostrzec w każdym szczególe.
+                </p>
+
+                <p data-i18n="art_p6">
+                    Perfekcyjność w organizacji międzynarodowego transportu oznacza dla nas przede wszystkim precyzję działania, staranność dokumentacji i dbałość o właściwą komunikację. Każdy etap powinien być przemyślany, a przekazywane rodzinie informacje – jasne, kompletne i zrozumiałe.
+                </p>
+
+                <p data-i18n="art_p7">
+                    Szczególną uwagę przykładamy do:
+                </p>
+
+                <ul class="space-y-4 border-l border-brass pl-6 sm:pl-8 py-2 my-6">
+                    <li data-i18n="art_li1_1">dokładnego przedstawienia formalności i dokumentów wymaganych w danej sytuacji;</li>
+                    <li data-i18n="art_li1_2">koordynacji działań związanych z transportem między państwami;</li>
+                    <li data-i18n="art_li1_3">przejrzystego określenia zakresu usług i związanych z nimi kosztów;</li>
+                    <li data-i18n="art_li1_4">profesjonalnej komunikacji w języku polskim i angielskim, również w kontaktach z zagranicznymi instytucjami i rodzinami;</li>
+                    <li data-i18n="art_li1_5">przygotowania planu działania uwzględniającego możliwe zmiany i nieprzewidziane sytuacje.</li>
+                </ul>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_3">
+                    Logistyka rodziny i gości – troska wykraczająca poza samą ceremonię
+                </h2>
+
+                <p data-i18n="art_p8">
+                    W przypadku międzynarodowych pożegnań szczególnego znaczenia nabiera organizacja obecności rodziny i gości. Bliscy często mieszkają w różnych krajach, podróżują z odległych miejsc i muszą dostosować swoje plany do terminu ceremonii.
+                </p>
+
+                <p data-i18n="art_p9">
+                    Rozumiemy, że również ten aspekt może stanowić dodatkowe obciążenie organizacyjne. Dlatego w ramach ustalonego zakresu współpracy pomagamy koordynować logistykę uczestników uroczystości. Może ona obejmować organizację transportu lokalnego, ustalenie przejazdów pomiędzy lotniskiem, miejscem zakwaterowania i miejscem ceremonii, a także pomoc w zaplanowaniu pobytu gości przyjeżdżających z zagranicy.
+                </p>
+
+                <p data-i18n="art_p10">
+                    Istotne jest dla nas również uporządkowanie harmonogramu dnia. Godziny przyjazdów, przebieg uroczystości, przejazdy i kolejne punkty spotkania powinny tworzyć przemyślaną całość.
+                </p>
+
+                <p data-i18n="art_p11">
+                    W przypadku rodzin międzynarodowych znaczenie ma także sprawna komunikacja w różnych językach oraz przekazanie gościom najważniejszych informacji organizacyjnych.
+                </p>
+
+                <p data-i18n="art_p12">
+                    Nie chodzi o mnożenie obowiązków i szczegółowych ustaleń. Chodzi o to, aby każdy uczestnik mógł skupić się na tym, co w tym dniu najważniejsze – obecności, pamięci i wspólnym pożegnaniu.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_4">
+                    Ceremonia dopasowana do historii i woli Zmarłego
+                </h2>
+
+                <p data-i18n="art_p13">
+                    Nie istnieje jeden właściwy sposób pożegnania. Każda rodzina ma własne potrzeby, tradycje i wyobrażenie o tym, jak powinna wyglądać ostatnia droga bliskiej osoby.
+                </p>
+
+                <p data-i18n="art_p14">
+                    Dlatego nie opieramy się na gotowych scenariuszach. Punktem wyjścia jest zawsze indywidualna rozmowa, poznanie oczekiwań rodziny oraz uszanowanie woli Zmarłego.
+                </p>
+
+                <p data-i18n="art_p15">
+                    Pomagamy przygotować różne formy ceremonii:
+                </p>
+
+                <ul class="space-y-5 border-l border-brass pl-6 sm:pl-8 py-2 my-6">
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li2_1_bold">Ceremonie religijne</strong>
+                        <span data-i18n="art_li2_1_text"> z poszanowaniem wyznania, tradycji i obrzędów, które mają znaczenie dla Zmarłego i jego bliskich. Z dbałością o właściwą oprawę oraz koordynację ustaleń z osobami odpowiedzialnymi za przebieg uroczystości.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li2_2_bold">Ceremonie świeckie</strong>
+                        <span data-i18n="art_li2_2_text"> osobiste pożegnania prowadzone przez mistrza ceremonii, w których centralne miejsce zajmuje historia życia Zmarłego, jego osobowość, wartości i wspomnienia bliskich.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li2_3_bold">Ceremonie kameralne</strong>
+                        <span data-i18n="art_li2_3_text"> intymne uroczystości w gronie najbliższych, pozwalające na spokojne, pozbawione pośpiechu pożegnanie. Z odpowiednio dobraną oprawą muzyczną, florystyczną i przestrzenią do indywidualnego przeżywania żałoby.</span>
+                    </li>
+                    <li>
+                        <strong class="font-medium text-charcoal" data-i18n="art_li2_4_bold">Ceremonie tradycyjne i indywidualne</strong>
+                        <span data-i18n="art_li2_4_text"> uroczystości uwzględniające rodzinne zwyczaje, szczególne życzenia, międzynarodowy charakter rodziny lub elementy kulturowe ważne dla Zmarłego.</span>
+                    </li>
+                </ul>
+
+                <p data-i18n="art_p16">
+                    W zależności od decyzji rodziny pomagamy również w organizacji ceremonii poprzedzającej pochówek tradycyjny lub kremację, z uwzględnieniem odpowiednich formalności i dostępnych możliwości.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_5">
+                    Zaangażowanie, które oznacza przejęcie odpowiedzialności
+                </h2>
+
+                <p data-i18n="art_p17">
+                    Zaangażowanie rozumiemy znacznie szerzej niż gotowość do wykonania powierzonych zadań. Oznacza ono wzięcie na siebie odpowiedzialności za całość organizacji i koordynacji działań.
+                </p>
+
+                <p data-i18n="art_p18">
+                    W przypadku międzynarodowego transportu Zmarłego szczególnie istotna jest współpraca wielu podmiotów: instytucji, przewoźników i osób odpowiedzialnych za poszczególne etapy procedury. Naszym zadaniem jest zadbać o to, aby wszystkie te działania tworzyły spójną całość. Pozostajemy w kontakcie z rodziną, informujemy o postępach i przewidujemy kolejne potrzeby, zanim staną się źródłem dodatkowego stresu.
+                </p>
+
+                <p data-i18n="art_p19">
+                    Zaangażowanie oznacza również dostępność i uważność. Rodzina otrzymuje wsparcie dedykowanego opiekuna, który zna przebieg sprawy i czuwa nad jej organizacją. Nie musi za każdym razem od początku wyjaśniać swojej sytuacji ani samodzielnie koordynować kolejnych osób.
+                </p>
+
+                <p data-i18n="art_p20">
+                    Ważna jest dla nas także gotowość do reagowania na zmiany, takie jak przesunięcia terminów, kwestie logistyczne czy konieczność dostosowania planu do okoliczności, na które nie mamy bezpośredniego wpływu.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_6">
+                    Godne pożegnanie, niezależnie od odległości
+                </h2>
+
+                <p data-i18n="art_p21">
+                    Międzynarodowy transport Zmarłego to nie tylko kwestia organizacji i logistyki. To również pierwszy etap drogi do pożegnania, które dla rodziny ma szczególne znaczenie.
+                </p>
+
+                <p data-i18n="art_p22">
+                    Niezależnie od tego, czy bliska osoba zmarła w innym kraju europejskim, czy w bardziej odległej części świata, każda sytuacja wymaga indywidualnego podejścia. Znaczenie mają historia życia Zmarłego, potrzeby rodziny, jej tradycje oraz charakter planowanej ceremonii.
+                </p>
+
+                <p data-i18n="art_p23">
+                    Nie korzystamy z jednego schematu dla wszystkich. Szanujemy indywidualność każdej rodziny i pomagamy przygotować rozwiązania odpowiadające jej oczekiwaniom.
+                </p>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal pt-4" data-i18n="art_h2_7">
+                    Profesjonalizm, który nie potrzebuje rozgłosu
+                </h2>
+
+                <p data-i18n="art_p24">
+                    Wierzymy, że w branży funeralnej prawdziwy luksus nie oznacza przepychu. Oznacza czas, uważność, dyskrecję i poczucie bezpieczeństwa.
+                </p>
+
+                <p data-i18n="art_p25">
+                    Międzynarodowy transport Zmarłych powierzony naszej opiece traktujemy jako zobowiązanie do najwyższej staranności. Łączymy perfekcyjność organizacyjną z osobistym zaangażowaniem, a profesjonalizm z empatią i szacunkiem.
+                </p>
+
+                <p data-i18n="art_p26">
+                    W chwilach, w których najważniejsza jest pamięć o bliskiej osobie, organizacja powinna pozostawać w rękach tych, którzy potrafią zadbać o każdy szczegół – spokojnie, odpowiedzialnie i z najwyższą kulturą.
+                </p>
+
+                <p class="font-serif italic text-xl text-charcoal pt-2" data-i18n="art_p27">
+                    Z troską o godne pożegnanie. Bez względu na odległość.
+                </p>
+            </div>
+
+            <!-- Dolna nawigacja artykułu -->
+            <div class="mt-20 pt-10 border-t border-travertine flex flex-col sm:flex-row items-center justify-between gap-6">
+                <a href="../index.html#publikacje" class="inline-flex items-center gap-3 text-xs uppercase tracking-widestCustom text-charcoal hover:text-brass transition-colors">
+                    <span>←</span>
+                    <span data-i18n="art_back">Powrót do wszystkich publikacji</span>
+                </a>
+                <a href="../index.html#kontakt" class="inline-block bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500" data-i18n="art_cta">
+                    Umów poufną rozmowę
+                </a>
+            </div>
+
+        </div>
+    </article>
+
+    <!-- 4. SEKCJA KOMENTARZY POD PUBLIKACJĄ -->
+    <section id="komentarze" class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-travertine/20 border-b border-travertine">
+        <div class="max-w-3xl mx-auto">
+            
+            <div class="mb-12">
+                <p class="text-xs uppercase tracking-widestCustom text-brass mb-3" data-i18n="com_eyebrow">
+                    Dyskusja i Refleksje
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal mb-3" data-i18n="com_title">
+                    Komentarze do publikacji
+                </h2>
+                <p class="text-sm font-light text-graphite" data-i18n="com_desc">
+                    Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.
+                </p>
+            </div>
+
+            <!-- Lista komentarzy -->
+            <div id="comments-list" class="space-y-6 mb-14">
+                <!-- Komentarze renderowane dynamicznie -->
+            </div>
+
+            <!-- Formularz dodawania komentarza -->
+            <div class="bg-alabaster border border-travertine p-8 sm:p-10 rounded-sm">
+                <h3 class="font-serif text-2xl text-charcoal mb-6" data-i18n="com_form_title">
+                    Dodaj komentarz
+                </h3>
+
+                <form id="comment-form" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_author">
+                            Imię, inicjały lub podpis
+                        </label>
+                        <input type="text" id="comment-author" required data-i18n-ph="com_ph_author" placeholder="np. Anna M." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widestCustom text-graphite mb-2" data-i18n="com_label_text">
+                            Treść komentarza
+                        </label>
+                        <textarea id="comment-text" rows="4" required data-i18n-ph="com_ph_text" placeholder="Napisz swój komentarz..." class="w-full bg-alabaster border border-travertine px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-[11px] font-light text-graphite/70 italic" data-i18n="com_storage_status">
+                            Zapis trwały aktywny
+                        </span>
+                        <button type="submit" class="bg-charcoal text-alabaster text-xs uppercase tracking-widestCustom px-8 py-4 rounded-sm hover:bg-brass transition-colors duration-500 cursor-pointer" data-i18n="com_submit">
+                            Opublikuj komentarz
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Komunikat po dodaniu komentarza -->
+                <div id="comment-toast" class="hidden mt-6 p-4 bg-travertine/40 border border-brass/60 text-xs text-charcoal rounded-sm" data-i18n="com_toast">
+                    Dziękujemy. Twój komentarz został opublikowany.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PIECZĘĆ MARKI PRZED STOPKĄ -->
+    <div class="py-16 sm:py-24 px-6 bg-alabaster flex justify-center">
+        <a href="../index.html" class="inline-block hover:opacity-80 transition-opacity">
+            <img src="../logo.png" alt="requiem.aeternam" class="h-28 sm:h-36 lg:h-40 w-auto object-contain">
+        </a>
+    </div>
+
+    <!-- STOPKA (FOOTER) -->
+    <footer class="bg-charcoal text-alabaster/80 py-16 px-6 sm:px-10 lg:px-16">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <span class="font-serif text-2xl tracking-wide text-alabaster block mb-1">requiem.aeternam</span>
+                <span class="text-xs font-light tracking-wider text-alabaster/60" data-i18n="footer_tagline">
+                    Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja
+                </span>
+            </div>
+            <div class="text-xs font-light text-alabaster/60 text-center sm:text-right">
+                <p data-i18n="footer_copy">&copy; 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).</p>
+                <p class="mt-1" data-i18n="footer_nda">Polityka prywatności i poufności (NDA)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SŁOWNIK TŁUMACZEŃ PL / EN ORAZ NAWIGACJA -->
+    <script>
+        const translations = {
+            pl: {
+                disclaimer_text: "Projekt studencki zrealizowany w ramach zajęć z Psychologii Społecznej Stosowanej / Design Thinking. Marka requiem.aeternam jest konceptem edukacyjnym.",
+                nav_philosophy: "Pełnomocnictwo",
+                nav_scope: "Zakres opieki",
+                nav_publications: "Publikacje",
+                nav_reviews: "Opinie",
+                nav_faq: "FAQ",
+                nav_contact: "Poufny kontakt",
+                art_tag: "Opieka Międzynarodowa",
+                art_title: "Międzynarodowy transport Zmarłych – profesjonalna opieka, która przekracza granice",
+                art_lead: "Są sytuacje, w których odległość nabiera szczególnego znaczenia. Kiedy śmierć bliskiej osoby następuje poza granicami kraju, rodzina musi zmierzyć się nie tylko z bólem straty, ale również z koniecznością organizacji międzynarodowego transportu Zmarłego. To moment, w którym szczególnie ważne stają się spokój, zaufanie i pewność, że każdy szczegół zostanie odpowiednio dopilnowany.",
+                art_p1: "W naszym zakładzie pogrzebowym rozumiemy, że profesjonalna pomoc nie polega wyłącznie na organizacji przewozu. To przede wszystkim przejęcie odpowiedzialności za cały proces, uporządkowanie formalności i zapewnienie rodzinie przestrzeni na przeżywanie żałoby.",
+                art_h2_1: "Odpowiedzialność, która daje rodzinie spokój",
+                art_p2: "Międzynarodowy transport Zmarłego wymaga skoordynowania wielu działań, często prowadzonych równolegle w różnych krajach. Kontakt z zagranicznymi instytucjami, organizacja dokumentacji, ustalenie szczegółów przewozu oraz dostosowanie działań do obowiązujących procedur wymagają doświadczenia, dokładności i odpowiedzialności. Dlatego naszym priorytetem jest przejęcie ciężaru organizacyjnego od rodziny.",
+                art_p3: "Zamiast angażować bliskich w dziesiątki telefonów, niejasne procedury i kolejne decyzje, proponujemy uporządkowany sposób współpracy. Przedstawiamy zakres działań, wyjaśniamy kolejne etapy i wspólnie ustalamy plan postępowania.",
+                art_p4: "Naszą rolą jest przewidywać możliwe trudności, przygotowywać rozwiązania i reagować na nieprzewidziane okoliczności. Rodzina nie powinna zastanawiać się, kto zajmie się kolejnym etapem organizacji. Powinna mieć pewność, że ktoś odpowiedzialny czuwa nad całością.",
+                art_h2_2: "Perfekcyjność ukryta w szczegółach",
+                art_p5: "Wierzymy, że najwyższy standard usług nie wymaga rozgłosu. Jego prawdziwą miarą jest jakość, którą można dostrzec w każdym szczególe.",
+                art_p6: "Perfekcyjność w organizacji międzynarodowego transportu oznacza dla nas przede wszystkim precyzję działania, staranność dokumentacji i dbałość o właściwą komunikację. Każdy etap powinien być przemyślany, a przekazywane rodzinie informacje – jasne, kompletne i zrozumiałe.",
+                art_p7: "Szczególną uwagę przykładamy do:",
+                art_li1_1: "dokładnego przedstawienia formalności i dokumentów wymaganych w danej sytuacji;",
+                art_li1_2: "koordynacji działań związanych z transportem między państwami;",
+                art_li1_3: "przejrzystego określenia zakresu usług i związanych z nimi kosztów;",
+                art_li1_4: "profesjonalnej komunikacji w języku polskim i angielskim, również w kontaktach z zagranicznymi instytucjami i rodzinami;",
+                art_li1_5: "przygotowania planu działania uwzględniającego możliwe zmiany i nieprzewidziane sytuacje.",
+                art_h2_3: "Logistyka rodziny i gości – troska wykraczająca poza samą ceremonię",
+                art_p8: "W przypadku międzynarodowych pożegnań szczególnego znaczenia nabiera organizacja obecności rodziny i gości. Bliscy często mieszkają w różnych krajach, podróżują z odległych miejsc i muszą dostosować swoje plany do terminu ceremonii.",
+                art_p9: "Rozumiemy, że również ten aspekt może stanowić dodatkowe obciążenie organizacyjne. Dlatego w ramach ustalonego zakresu współpracy pomagamy koordynować logistykę uczestników uroczystości. Może ona obejmować organizację transportu lokalnego, ustalenie przejazdów pomiędzy lotniskiem, miejscem zakwaterowania i miejscem ceremonii, a także pomoc w zaplanowaniu pobytu gości przyjeżdżających z zagranicy.",
+                art_p10: "Istotne jest dla nas również uporządkowanie harmonogramu dnia. Godziny przyjazdów, przebieg uroczystości, przejazdy i kolejne punkty spotkania powinny tworzyć przemyślaną całość.",
+                art_p11: "W przypadku rodzin międzynarodowych znaczenie ma także sprawna komunikacja w różnych językach oraz przekazanie gościom najważniejszych informacji organizacyjnych.",
+                art_p12: "Nie chodzi o mnożenie obowiązków i szczegółowych ustaleń. Chodzi o to, aby każdy uczestnik mógł skupić się na tym, co w tym dniu najważniejsze – obecności, pamięci i wspólnym pożegnaniu.",
+                art_h2_4: "Ceremonia dopasowana do historii i woli Zmarłego",
+                art_p13: "Nie istnieje jeden właściwy sposób pożegnania. Każda rodzina ma własne potrzeby, tradycje i wyobrażenie o tym, jak powinna wyglądać ostatnia droga bliskiej osoby.",
+                art_p14: "Dlatego nie opieramy się na gotowych scenariuszach. Punktem wyjścia jest zawsze indywidualna rozmowa, poznanie oczekiwań rodziny oraz uszanowanie woli Zmarłego.",
+                art_p15: "Pomagamy przygotować różne formy ceremonii:",
+                art_li2_1_bold: "Ceremonie religijne",
+                art_li2_1_text: " z poszanowaniem wyznania, tradycji i obrzędów, które mają znaczenie dla Zmarłego i jego bliskich. Z dbałością o właściwą oprawę oraz koordynację ustaleń z osobami odpowiedzialnymi za przebieg uroczystości.",
+                art_li2_2_bold: "Ceremonie świeckie",
+                art_li2_2_text: " osobiste pożegnania prowadzone przez mistrza ceremonii, w których centralne miejsce zajmuje historia życia Zmarłego, jego osobowość, wartości i wspomnienia bliskich.",
+                art_li2_3_bold: "Ceremonie kameralne",
+                art_li2_3_text: " intymne uroczystości w gronie najbliższych, pozwalające na spokojne, pozbawione pośpiechu pożegnanie. Z odpowiednio dobraną oprawą muzyczną, florystyczną i przestrzenią do indywidualnego przeżywania żałoby.",
+                art_li2_4_bold: "Ceremonie tradycyjne i indywidualne",
+                art_li2_4_text: " uroczystości uwzględniające rodzinne zwyczaje, szczególne życzenia, międzynarodowy charakter rodziny lub elementy kulturowe ważne dla Zmarłego.",
+                art_p16: "W zależności od decyzji rodziny pomagamy również w organizacji ceremonii poprzedzającej pochówek tradycyjny lub kremację, z uwzględnieniem odpowiednich formalności i dostępnych możliwości.",
+                art_h2_5: "Zaangażowanie, które oznacza przejęcie odpowiedzialności",
+                art_p17: "Zaangażowanie rozumiemy znacznie szerzej niż gotowość do wykonania powierzonych zadań. Oznacza ono wzięcie na siebie odpowiedzialności za całość organizacji i koordynacji działań.",
+                art_p18: "W przypadku międzynarodowego transportu Zmarłego szczególnie istotna jest współpraca wielu podmiotów: instytucji, przewoźników i osób odpowiedzialnych za poszczególne etapy procedury. Naszym zadaniem jest zadbać o to, aby wszystkie te działania tworzyły spójną całość. Pozostajemy w kontakcie z rodziną, informujemy o postępach i przewidujemy kolejne potrzeby, zanim staną się źródłem dodatkowego stresu.",
+                art_p19: "Zaangażowanie oznacza również dostępność i uważność. Rodzina otrzymuje wsparcie dedykowanego opiekuna, który zna przebieg sprawy i czuwa nad jej organizacją. Nie musi za każdym razem od początku wyjaśniać swojej sytuacji ani samodzielnie koordynować kolejnych osób.",
+                art_p20: "Ważna jest dla nas także gotowość do reagowania na zmiany, takie jak przesunięcia terminów, kwestie logistyczne czy konieczność dostosowania planu do okoliczności, na które nie mamy bezpośredniego wpływu.",
+                art_h2_6: "Godne pożegnanie, niezależnie od odległości",
+                art_p21: "Międzynarodowy transport Zmarłego to nie tylko kwestia organizacji i logistyki. To również pierwszy etap drogi do pożegnania, które dla rodziny ma szczególne znaczenie.",
+                art_p22: "Niezależnie od tego, czy bliska osoba zmarła w innym kraju europejskim, czy w bardziej odległej części świata, każda sytuacja wymaga indywidualnego podejścia. Znaczenie mają historia życia Zmarłego, potrzeby rodziny, jej tradycje oraz charakter planowanej ceremonii.",
+                art_p23: "Nie korzystamy z jednego schematu dla wszystkich. Szanujemy indywidualność każdej rodziny i pomagamy przygotować rozwiązania odpowiadające jej oczekiwaniom.",
+                art_h2_7: "Profesjonalizm, który nie potrzebuje rozgłosu",
+                art_p24: "Wierzymy, że w branży funeralnej prawdziwy luksus nie oznacza przepychu. Oznacza czas, uważność, dyskrecję i poczucie bezpieczeństwa.",
+                art_p25: "Międzynarodowy transport Zmarłych powierzony naszej opiece traktujemy jako zobowiązanie do najwyższej staranności. Łączymy perfekcyjność organizacyjną z osobistym zaangażowaniem, a profesjonalizm z empatią i szacunkiem.",
+                art_p26: "W chwilach, w których najważniejsza jest pamięć o bliskiej osobie, organizacja powinna pozostawać w rękach tych, którzy potrafią zadbać o każdy szczegół – spokojnie, odpowiedzialnie i z najwyższą kulturą.",
+                art_p27: "Z troską o godne pożegnanie. Bez względu na odległość.",
+                art_back: "Powrót do wszystkich publikacji",
+                art_cta: "Umów poufną rozmowę",
+                com_eyebrow: "Dyskusja i Refleksje",
+                com_title: "Komentarze do publikacji",
+                com_desc: "Podziel się swoją refleksją na temat tekstu. Twój komentarz pojawi się poniżej.",
+                com_empty: "Brak komentarzy. Bądź pierwszą osobą, która podzieli się refleksją.",
+                com_form_title: "Dodaj komentarz",
+                com_label_author: "Imię, inicjały lub podpis",
+                com_ph_author: "np. Anna M.",
+                com_label_text: "Treść komentarza",
+                com_ph_text: "Napisz swój komentarz...",
+                com_storage_status: "Zapis trwały aktywny",
+                com_submit: "Opublikuj komentarz",
+                com_toast: "Dziękujemy. Twój komentarz został opublikowany.",
+                com_reply_btn: "Odpowiedz",
+                com_reply_author_ph: "Twój podpis (np. Kancelaria requiem.aeternam lub Anna M.)",
+                com_reply_text_ph: "Treść odpowiedzi...",
+                com_reply_submit: "Wyślij odpowiedź",
+                btn_cancel: "Anuluj",
+                footer_tagline: "Kancelaria Pełnomocnictwa Funeralnego • Spokój, Dyskrecja, Perfekcja",
+                footer_copy: "© 2026 requiem.aeternam — Projekt studencki (Psychologia Społeczna Stosowana / Design Thinking).",
+                footer_nda: "Polityka prywatności i poufności (NDA)"
+            },
+            en: {
+                disclaimer_text: "Student academic project created for Applied Social Psychology / Design Thinking coursework. The brand requiem.aeternam is an educational concept.",
+                nav_philosophy: "Representation",
+                nav_scope: "Care",
+                nav_publications: "Journal",
+                nav_reviews: "Testimonials",
+                nav_faq: "FAQ",
+                nav_contact: "Contact",
+                art_tag: "International Care",
+                art_title: "International Repatriation – Professional Care That Crosses Borders",
+                art_lead: "There are moments when distance takes on profound significance. When a loved one passes away abroad, a family must confront not only the pain of loss, but also the necessity of arranging international repatriation. It is a time when stillness, trust, and the certainty that every detail will be handled with utmost care matter most.",
+                art_p1: "At our funeral representation office, we understand that genuine assistance goes far beyond arranging transport. Above all, it means assuming responsibility for the entire process, bringing clarity to legal formalities, and giving the family space to grieve in peace.",
+                art_h2_1: "Responsibility That Brings Peace of Mind",
+                art_p2: "International repatriation requires coordinating numerous procedures, often simultaneously across different countries. Liaising with foreign authorities, securing official documentation, arranging transfer logistics, and complying with cross-border regulations demand experience, precision, and accountability. That is why our foremost priority is lifting this organizational burden from the family.",
+                art_p3: "Rather than involving loved ones in dozens of phone calls, unfamiliar procedures, and relentless decisions, we offer a structured, calm approach. We outline the scope of representation, clarify each stage, and agree together on a clear plan of action.",
+                art_p4: "Our role is to anticipate potential obstacles, prepare solutions in advance, and respond seamlessly to unforeseen circumstances. A family should never have to wonder who will handle the next step — they deserve the certainty that a dedicated guardian is overseeing the whole process.",
+                art_h2_2: "Perfection Held Within the Details",
+                art_p5: "We believe the highest standard of service requires no fanfare. Its true measure is quality visible in every single detail.",
+                art_p6: "Perfection in organizing international transfers means precision in execution, meticulous documentation, and attentive communication. Every stage is thoughtfully planned, and all information shared with the family is clear, complete, and transparent.",
+                art_p7: "We pay particular attention to:",
+                art_li1_1: "a clear explanation of all formalities and documents required in the specific jurisdiction;",
+                art_li1_2: "seamless coordination of cross-border transfer logistics between countries;",
+                art_li1_3: "a transparent breakdown of services and associated costs from the outset;",
+                art_li1_4: "fluent, poised communication in both Polish and English, including direct liaison with foreign institutions and international relatives;",
+                art_li1_5: "a contingency plan accounting for schedule shifts and unforeseen developments.",
+                art_h2_3: "Family & Guest Logistics – Care Beyond the Ceremony",
+                art_p8: "For international farewells, coordinating the arrival and presence of family and guests takes on special importance. Loved ones often reside in different countries, travel from afar, and must align their journeys with the ceremony schedule.",
+                art_p9: "We recognize that this aspect can also create significant logistical strain. Within our agreed scope of care, we assist in coordinating guest logistics — including local chauffeur transfers between the airport, accommodation, and ceremony venue, as well as tailored stay arrangements for guests arriving from abroad.",
+                art_p10: "We also bring harmony to the day's timeline. Arrival hours, ceremony flow, transfers, and subsequent gatherings are woven into a calm, cohesive whole.",
+                art_p11: "For international families, fluent multilingual communication and clear organizational guidance for every guest are equally essential.",
+                art_p12: "Our aim is never to multiply obligations, but to ensure every participant can focus solely on what truly matters that day — presence, remembrance, and a shared farewell.",
+                art_h2_4: "A Ceremony Tailored to Life Story and Wishes",
+                art_p13: "There is no single way to bid farewell. Every family holds its own traditions, needs, and vision of how a loved one's final journey should unfold.",
+                art_p14: "We never rely on pre-set scripts. Our starting point is always a personal conversation, listening deeply to the family's wishes and honoring the legacy of the Deceased.",
+                art_p15: "We curate diverse forms of farewell ceremonies:",
+                art_li2_1_bold: "Religious ceremonies",
+                art_li2_1_text: " honoring the faith, traditions, and sacred rites meaningful to the Deceased and their loved ones, with full coordination alongside clergy and parish offices.",
+                art_li2_2_bold: "Secular ceremonies",
+                art_li2_2_text: " deeply personal farewells led by a Master of Ceremonies, placing the life story, character, values, and cherished memories at the very center.",
+                art_li2_3_bold: "Intimate gatherings",
+                art_li2_3_text: " quiet, unhurried ceremonies among closest family, supported by refined floral and musical curation and space for personal reflection.",
+                art_li2_4_bold: "Traditional and bespoke services",
+                art_li2_4_text: " ceremonies incorporating family customs, special requests, multicultural heritage, or symbolic elements dear to the Deceased.",
+                art_p16: "Depending on the family's wishes, we also arrange a farewell gathering prior to traditional burial or cremation, managing all corresponding procedures and options.",
+                art_h2_5: "Commitment That Means Full Accountability",
+                art_p17: "We understand commitment far more broadly than simply completing assigned tasks — it means taking full ownership of the entire organization and coordination.",
+                art_p18: "In international repatriation, seamless collaboration among consular authorities, carriers, and ceremony partners is vital. We ensure all moving parts unite effortlessly, keeping the family informed of progress while anticipating needs before they become sources of stress.",
+                art_p19: "Commitment also means presence and attentiveness. Your family is supported by one dedicated guardian who knows every detail of the case — you never have to repeat your story or coordinate multiple contacts yourself.",
+                art_p20: "Equally vital is our readiness to adapt gracefully to schedule shifts, flight adjustments, or external circumstances beyond direct control.",
+                art_h2_6: "A Dignified Farewell, Regardless of Distance",
+                art_p21: "International repatriation is not merely a matter of logistics — it is the very first step toward a farewell of profound meaning for the family.",
+                art_p22: "Whether a loved one passed away elsewhere in Europe or in a more distant part of the world, every situation calls for individualized care shaped by their life story, family traditions, and the character of the planned ceremony.",
+                art_p23: "We never apply a single template to everyone. We honor the individuality of every family and craft solutions aligned with your expectations.",
+                art_h2_7: "Professionalism That Needs No Fanfare",
+                art_p24: "We believe true luxury in funeral care never means ostentation. It means time, attentiveness, discretion, and peace of mind.",
+                art_p25: "Every international transfer entrusted to us is treated as a solemn commitment to the highest standards — uniting organizational precision with personal dedication, empathy, and respect.",
+                art_p26: "In moments when remembrance of a loved one matters above all else, organization belongs in the hands of those who tend to every detail calmly, responsibly, and with quiet grace.",
+                art_p27: "With care for a dignified farewell. Regardless of distance.",
+                art_back: "Back to all publications",
+                art_cta: "Request a confidential consultation",
+                com_eyebrow: "Discussion & Reflections",
+                com_title: "Article Comments",
+                com_desc: "Share your reflection on this essay. Your comment will appear below.",
+                com_empty: "No comments yet. Be the first to share a reflection.",
+                com_form_title: "Leave a Comment",
+                com_label_author: "Name, initials, or signature",
+                com_ph_author: "e.g., Anna M.",
+                com_label_text: "Your comment",
+                com_ph_text: "Write your comment...",
+                com_storage_status: "Persistent storage active",
+                com_submit: "Publish Comment",
+                com_toast: "Thank you. Your comment has been published.",
+                com_reply_btn: "Reply",
+                com_reply_author_ph: "Your signature (e.g., requiem.aeternam Office or Anna M.)",
+                com_reply_text_ph: "Your reply...",
+                com_reply_submit: "Post Reply",
+                btn_cancel: "Cancel",
+                footer_tagline: "Bespoke Funeral Representation • Peace, Discretion, Perfection",
+                footer_copy: "© 2026 requiem.aeternam — Student academic project (Applied Social Psychology / Design Thinking).",
+                footer_nda: "Privacy & Confidentiality Policy (NDA)"
+            }
+        };
+
+        window.setLanguage = function(lang) {
+            document.documentElement.lang = lang;
+            document.title = lang === 'en'
+                ? 'International Repatriation | requiem.aeternam'
+                : 'Międzynarodowy transport Zmarłych | requiem.aeternam';
+
+            const btnPl = document.getElementById('btn-pl');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'pl') {
+                btnPl.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnEn.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            } else {
+                btnEn.className = 'font-medium text-charcoal transition-colors px-1.5 cursor-pointer';
+                btnPl.className = 'font-light text-graphite/60 hover:text-charcoal transition-colors px-1.5 cursor-pointer';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            if (window.renderCommentsGlobal) {
+                window.renderCommentsGlobal();
+            }
+        };
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+
+    <!-- SKRYPT KOMENTARZY I ODPOWIEDZI (Firestore + localStorage fallback) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeFirestore, collection, addDoc, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const articleId = 'miedzynarodowy-transport-zmarlych';
+        const storageKey = `ra_comments_${articleId}`;
+        const collectionName = `comments_${articleId}`;
+
+        let commentsState = [];
+        let useFirestore = false;
+        let db = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'requiem-aeternam-app';
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatEntryDate(item, lang) {
+            if (item && item.createdAt) {
+                const locale = lang === 'en' ? 'en-US' : 'pl-PL';
+                return new Date(item.createdAt).toLocaleDateString(locale, {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            return item && item.date ? item.date : '';
+        }
+
+        function renderComments() {
+            const list = document.getElementById('comments-list');
+            if (!list) return;
+            const currentLang = document.documentElement.lang || 'pl';
+            const t = translations[currentLang] || translations.pl;
+
+            if (commentsState.length === 0) {
+                list.innerHTML = `
+                    <p class="text-sm font-light italic text-graphite/70 border-l border-travertine pl-4">
+                        ${t.com_empty}
+                    </p>
+                `;
+                return;
+            }
+
+            list.innerHTML = commentsState.map((com, index) => {
+                const comKey = com.id || `local-${index}`;
+                const replies = Array.isArray(com.replies) ? com.replies : [];
+
+                const repliesHTML = replies.length > 0 ? `
+                    <div class="mt-5 pt-4 border-t border-travertine/70 space-y-3 pl-4 border-l-2 border-brass/50">
+                        ${replies.map(rep => `
+                            <div class="bg-travertine/20 p-4 rounded-sm">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-[11px] uppercase tracking-widestCustom text-brass font-medium">${escapeHTML(rep.author)}</span>
+                                    <span class="text-[10px] font-light text-graphite/60">${escapeHTML(formatEntryDate(rep, currentLang))}</span>
+                                </div>
+                                <p class="text-sm font-light text-charcoal leading-relaxed whitespace-pre-line">${escapeHTML(rep.text)}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                <div class="bg-alabaster border border-travertine p-6 sm:p-8 rounded-sm transition-colors duration-500 hover:border-brass/50">
+                    <div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-travertine/70">
+                        <span class="text-xs uppercase tracking-widestCustom text-charcoal font-medium">
+                            ${escapeHTML(com.author)}
+                        </span>
+                        <div class="flex items-center gap-4 shrink-0">
+                            <span class="text-[11px] font-light text-graphite/60">
+                                ${escapeHTML(formatEntryDate(com, currentLang))}
+                            </span>
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-brass hover:text-charcoal transition-colors cursor-pointer">
+                                ${t.com_reply_btn}
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base font-light leading-relaxed text-graphite whitespace-pre-line">
+                        ${escapeHTML(com.text)}
+                    </p>
+
+                    ${repliesHTML}
+
+                    <!-- Rozwijany formularz odpowiedzi pod komentarzem -->
+                    <form id="comment-reply-form-${comKey}" onsubmit="submitCommentReply(event, '${comKey}', ${index})" class="hidden mt-5 pt-4 border-t border-travertine space-y-3">
+                        <input type="text" name="replyAuthor" required placeholder="${t.com_reply_author_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm">
+                        <textarea name="replyText" rows="2" required placeholder="${t.com_reply_text_ph}" class="w-full bg-travertine/20 border border-travertine px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:border-brass rounded-sm"></textarea>
+                        <div class="flex justify-end gap-3">
+                            <button type="button" onclick="toggleCommentReplyForm('${comKey}')" class="text-[11px] uppercase tracking-widestCustom text-graphite hover:text-charcoal px-3 py-1.5 cursor-pointer">
+                                ${t.btn_cancel}
+                            </button>
+                            <button type="submit" class="bg-charcoal text-alabaster text-[11px] uppercase tracking-widestCustom px-5 py-2 rounded-sm hover:bg-brass transition-colors cursor-pointer">
+                                ${t.com_reply_submit}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            }).join('');
+        }
+
+        window.renderCommentsGlobal = renderComments;
+
+        window.toggleCommentReplyForm = function(comKey) {
+            const form = document.getElementById(`comment-reply-form-${comKey}`);
+            if (form) form.classList.toggle('hidden');
+        };
+
+        window.submitCommentReply = async function(e, comKey, index) {
+            e.preventDefault();
+            const form = e.target;
+            const author = form.replyAuthor.value.trim();
+            const text = form.replyText.value.trim();
+            if (!author || !text) return;
+
+            const newReply = {
+                author,
+                text,
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            const targetComment = commentsState[index];
+            const updatedReplies = [...(Array.isArray(targetComment.replies) ? targetComment.replies : []), newReply];
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser && targetComment.id) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionName, targetComment.id);
+                    await updateDoc(docRef, { replies: updatedReplies });
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu odpowiedzi w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                commentsState[index].replies = updatedReplies;
+                const savedComments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                if (savedComments[index]) {
+                    savedComments[index].replies = updatedReplies;
+                    localStorage.setItem(storageKey, JSON.stringify(savedComments));
+                }
+                renderComments();
+            }
+        };
+
+        function loadFromLocalStorage() {
+            try {
+                commentsState = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            } catch (e) {
+                commentsState = [];
+            }
+            renderComments();
+        }
+
+        async function initStorage() {
+            renderComments();
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyD4wmDbYRbC_L3sxhbJtsLTdTFPvlTrM5E",
+                authDomain: "zaklad-pogrzebowy.firebaseapp.com",
+                databaseURL: "https://zaklad-pogrzebowy-default-rtdb.europe-west1.firebasedatabase.app",
+                projectId: "zaklad-pogrzebowy",
+                storageBucket: "zaklad-pogrzebowy.firebasestorage.app",
+                messagingSenderId: "304755106748",
+                appId: "1:304755106748:web:31567f501b964c036601b9",
+                measurementId: "G-CCCPER6KML"
+            };
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = initializeFirestore(app, {
+                    experimentalForceLongPolling: true
+                });
+
+                await signInAnonymously(auth);
+                currentUser = auth.currentUser;
+
+                if (currentUser) {
+                    useFirestore = true;
+                    const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', collectionName);
+                    onSnapshot(commentsRef, (snapshot) => {
+                        const cloudComments = [];
+                        snapshot.forEach(doc => cloudComments.push({ id: doc.id, ...doc.data() }));
+                        cloudComments.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        commentsState = cloudComments;
+                        renderComments();
+                    }, (err) => {
+                        console.warn("Firestore comments fallback:", err);
+                        loadFromLocalStorage();
+                    });
+                    return;
+                }
+            } catch (err) {
+                console.warn("Błąd połączenia z Firebase, przełączam na tryb lokalny:", err);
+            }
+
+            loadFromLocalStorage();
+        }
+
+        document.getElementById('comment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const author = document.getElementById('comment-author').value.trim();
+            const text = document.getElementById('comment-text').value.trim();
+
+            if (!author || !text) return;
+
+            const newComment = {
+                author,
+                text,
+                replies: [],
+                date: new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+                createdAt: Date.now()
+            };
+
+            let savedInCloud = false;
+            if (useFirestore && db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', collectionName), newComment);
+                    savedInCloud = true;
+                } catch (err) {
+                    console.error("Błąd zapisu komentarza w Firestore:", err);
+                }
+            }
+
+            if (!savedInCloud) {
+                const savedComments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                savedComments.unshift(newComment);
+                localStorage.setItem(storageKey, JSON.stringify(savedComments));
+                commentsState = [newComment, ...commentsState];
+                renderComments();
+            }
+
+            e.target.reset();
+            const toast = document.getElementById('comment-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 5000);
+        });
+
+        initStorage();
+    </script>
+    
+</body>
+</html>
